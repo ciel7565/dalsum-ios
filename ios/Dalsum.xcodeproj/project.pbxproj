@@ -1,0 +1,295 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F60040A1B2C3D4 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60010A1B2C3D4 /* main.m */; };
+		A1B2C3D4E5F60041A1B2C3D4 /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60012A1B2C3D4 /* AppIcon.xcassets */; };
+		A1B2C3D4E5F60042A1B2C3D4 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60013A1B2C3D4 /* www */; };
+		A1B2C3D4E5F60200A1B2C3D4 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60100A1B2C3D4 /* UIKit.framework */; };
+		A1B2C3D4E5F60201A1B2C3D4 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60101A1B2C3D4 /* WebKit.framework */; };
+		A1B2C3D4E5F60202A1B2C3D4 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60102A1B2C3D4 /* AVFoundation.framework */; };
+		A1B2C3D4E5F60203A1B2C3D4 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60103A1B2C3D4 /* MediaPlayer.framework */; };
+		A1B2C3D4E5F60204A1B2C3D4 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60104A1B2C3D4 /* UserNotifications.framework */; };
+		A1B2C3D4E5F60205A1B2C3D4 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60105A1B2C3D4 /* QuartzCore.framework */; };
+		A1B2C3D4E5F60206A1B2C3D4 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60106A1B2C3D4 /* CoreGraphics.framework */; };
+		A1B2C3D4E5F60207A1B2C3D4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60107A1B2C3D4 /* Foundation.framework */; };
+		A1B2C3D4E5F60400A1B2C3D4 /* AppIcon1024.png in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60300A1B2C3D4 /* AppIcon1024.png */; };
+		A1B2C3D4E5F60401A1B2C3D4 /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60301A1B2C3D4 /* AppIcon60x60@2x.png */; };
+		A1B2C3D4E5F60402A1B2C3D4 /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60302A1B2C3D4 /* AppIcon60x60@3x.png */; };
+		A1B2C3D4E5F60403A1B2C3D4 /* AppIcon76x76@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60303A1B2C3D4 /* AppIcon76x76@2x~ipad.png */; };
+		A1B2C3D4E5F60404A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60304A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F60003A1B2C3D4 /* Dalsum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dalsum.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F60010A1B2C3D4 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60011A1B2C3D4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60012A1B2C3D4 /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60013A1B2C3D4 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ../dist/www; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60014A1B2C3D4 /* build.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = build.sh; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60100A1B2C3D4 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60101A1B2C3D4 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60102A1B2C3D4 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60103A1B2C3D4 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60104A1B2C3D4 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60105A1B2C3D4 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60106A1B2C3D4 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60107A1B2C3D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A1B2C3D4E5F60300A1B2C3D4 /* AppIcon1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon1024.png; path = icons/AppIcon1024.png; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60301A1B2C3D4 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon60x60@2x.png; path = icons/AppIcon60x60@2x.png; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60302A1B2C3D4 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon60x60@3x.png; path = icons/AppIcon60x60@3x.png; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60303A1B2C3D4 /* AppIcon76x76@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon76x76@2x~ipad.png; path = icons/AppIcon76x76@2x~ipad.png; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60304A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon83.5x83.5@2x~ipad.png; path = icons/AppIcon83.5x83.5@2x~ipad.png; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F60021A1B2C3D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			A1B2C3D4E5F60200A1B2C3D4 /* UIKit.framework in Frameworks */,
+			A1B2C3D4E5F60201A1B2C3D4 /* WebKit.framework in Frameworks */,
+			A1B2C3D4E5F60202A1B2C3D4 /* AVFoundation.framework in Frameworks */,
+			A1B2C3D4E5F60203A1B2C3D4 /* MediaPlayer.framework in Frameworks */,
+			A1B2C3D4E5F60204A1B2C3D4 /* UserNotifications.framework in Frameworks */,
+			A1B2C3D4E5F60205A1B2C3D4 /* QuartzCore.framework in Frameworks */,
+			A1B2C3D4E5F60206A1B2C3D4 /* CoreGraphics.framework in Frameworks */,
+			A1B2C3D4E5F60207A1B2C3D4 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F60004A1B2C3D4 = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60005A1B2C3D4 /* Dalsum */,
+				A1B2C3D4E5F60006A1B2C3D4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60005A1B2C3D4 /* Dalsum */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60010A1B2C3D4 /* main.m */,
+				A1B2C3D4E5F60011A1B2C3D4 /* Info.plist */,
+				A1B2C3D4E5F60012A1B2C3D4 /* AppIcon.xcassets */,
+				A1B2C3D4E5F60013A1B2C3D4 /* www */,
+				A1B2C3D4E5F60014A1B2C3D4 /* build.sh */,
+				A1B2C3D4E5F60007A1B2C3D4 /* icons */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60007A1B2C3D4 /* icons */ = {
+			isa = PBXGroup;
+			children = (
+			A1B2C3D4E5F60300A1B2C3D4 /* AppIcon1024.png */,
+			A1B2C3D4E5F60301A1B2C3D4 /* AppIcon60x60@2x.png */,
+			A1B2C3D4E5F60302A1B2C3D4 /* AppIcon60x60@3x.png */,
+			A1B2C3D4E5F60303A1B2C3D4 /* AppIcon76x76@2x~ipad.png */,
+			A1B2C3D4E5F60304A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png */,
+			);
+			path = icons;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60006A1B2C3D4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60003A1B2C3D4 /* Dalsum.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F60002A1B2C3D4 /* Dalsum */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60031A1B2C3D4 /* Build configuration list for PBXNativeTarget "Dalsum" */;
+			buildPhases = (
+				A1B2C3D4E5F60020A1B2C3D4 /* Sources */,
+				A1B2C3D4E5F60021A1B2C3D4 /* Frameworks */,
+				A1B2C3D4E5F60022A1B2C3D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Dalsum;
+			productName = Dalsum;
+			productReference = A1B2C3D4E5F60003A1B2C3D4 /* Dalsum.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F60001A1B2C3D4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A1B2C3D4E5F60002A1B2C3D4 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F60030A1B2C3D4 /* Build configuration list for PBXProject "Dalsum" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			preferredProjectObjectVersion = 56;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F60004A1B2C3D4;
+			productRefGroup = A1B2C3D4E5F60006A1B2C3D4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F60002A1B2C3D4 /* Dalsum */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F60022A1B2C3D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60041A1B2C3D4 /* AppIcon.xcassets in Resources */,
+				A1B2C3D4E5F60042A1B2C3D4 /* www in Resources */,
+			A1B2C3D4E5F60400A1B2C3D4 /* AppIcon1024.png in Resources */,
+			A1B2C3D4E5F60401A1B2C3D4 /* AppIcon60x60@2x.png in Resources */,
+			A1B2C3D4E5F60402A1B2C3D4 /* AppIcon60x60@3x.png in Resources */,
+			A1B2C3D4E5F60403A1B2C3D4 /* AppIcon76x76@2x~ipad.png in Resources */,
+			A1B2C3D4E5F60404A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F60020A1B2C3D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60040A1B2C3D4 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F60032A1B2C3D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFS = "";
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dalsum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60033A1B2C3D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFS = "";
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dalsum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F60034A1B2C3D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dalsum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60035A1B2C3D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.dalsum;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F60030A1B2C3D4 /* Build configuration list for PBXProject "Dalsum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60032A1B2C3D4 /* Debug */,
+				A1B2C3D4E5F60033A1B2C3D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F60031A1B2C3D4 /* Build configuration list for PBXNativeTarget "Dalsum" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60034A1B2C3D4 /* Debug */,
+				A1B2C3D4E5F60035A1B2C3D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F60001A1B2C3D4 /* Project object */;
+}
