@@ -1,0 +1,27 @@
+# Xcode 프로젝트로 서명 없이 아카이브를 만든다 (macOS 러너).
+# 저장소의 Actions 탭 → "ios-xcodebuild" → Run workflow 로 돌리고,
+# 끝나면 Artifacts 에서 dalsum-xcarchive 를 받는다.
+# 서명된 아카이브/App Store 제출은 README "서명과 배포" 참고:
+# GitHub Secrets 에 인증서·프로파일을 넣고 CODE_SIGNING_ALLOWED=NO 를 빼면 된다.
+name: ios-xcodebuild
+on:
+  workflow_dispatch:
+jobs:
+  archive:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node tools/build.mjs
+      - run: >
+          xcodebuild -project ios/Dalsum.xcodeproj -scheme Dalsum
+          -destination 'generic/platform=iOS' -configuration Release
+          CODE_SIGNING_ALLOWED=NO
+          archive -archivePath build/Dalsum.xcarchive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dalsum-xcarchive
+          path: build/Dalsum.xcarchive
