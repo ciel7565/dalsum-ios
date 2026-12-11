@@ -1,0 +1,176 @@
+// 앱 상태(설정·기록·일기 등)와 저장. 모든 자료는 이 기기 안에만 보관된다.
+import { useState, useEffect } from 'preact/hooks';
+import { P } from './platform.js';
+import { BADGES, COURSES, CHALLENGE_DAYS } from './data/catalog.js';
+import { dateKey, addDays, parseKey, uid, slotOf } from './lib/util.js';
+
+const DEFAULT = () => ({
+  v: 1,
+  profile: { name: '', createdAt: Date.now(), goalMin: 10 },
+  onboarded: false,
+  settings: {
+    theme: 'time', voiceId: '', rate: 0.9, pitch: 1, voiceVol: 1, ambientVol: 0.55, defaultAmbient: '',
+    bell: 'bowl', startBell: true, subtitles: true, keepAwake: true, haptics: true, breathTones: true,
+    lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0],
+  },
+  reminders: [
+    { id: 'morning', label: '아침 명상', body: '하루를 여는 숨 한 번, 어떠세요?', hour: 7, minute: 30, days: [1, 1, 1, 1, 1, 1, 1], enabled: false },
+    { id: 'day', label: '낮 숨 고르기', body: '잠깐 멈추고 어깨를 내려 볼까요?', hour: 13, minute: 0, days: [0, 1, 1, 1, 1, 1, 0], enabled: false },
+    { id: 'night', label: '잠들기 전', body: '오늘을 내려놓을 시간이에요.', hour: 22, minute: 30, days: [1, 1, 1, 1, 1, 1, 1], enabled: false },
+  ],
+  history: [], favorites: [], journal: [], moods: [],
+  courses: {}, challenge: null, mixes: [], badges: {}, ttsCal: { cps: 5, n: 0 },
+  pending: null, // 진행 중인 명상의 메모. 앱이 꺼졌다 켜져도 기록을 마저 남기기 위한 것(iOS)
+});
+
+let state = DEFAULT();
+const subs = new Set();
+let saveTimer = 0;
+let statsCache = null;
+
+function merge(base, inc) {
+  const out = Object.assign({}, base, inc);
+  out.profile = Object.assign({}, base.profile, inc.profile);
+  out.settings = Object.assign({}, base.settings, inc.settings);
+  out.ttsCal = Object.assign({}, base.ttsCal, inc.ttsCal);
+  for (const k of ['history', 'favorites', 'journal', 'moods', 'mixes', 'reminders']) if (!Array.isArray(out[k])) out[k] = base[k];
+  for (const k of ['courses', 'badges']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
+  return out;
+}
+function persist() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { P.saveState(JSON.stringify(state)); } catch (e) {} }, 300);
+}
+export function flush() { clearTimeout(saveTimer); try { P.saveState(JSON.stringify(state)); } catch (e) {} }
+export function update(fn) {
+  const draft = Object.assign({}, state);
+  fn(draft);
+  state = draft;
+  statsCache = null;
+  persist();
+  subs.forEach((f) => f());
+}
+export const getState = () => state;
+export async function initStore() {
+  try {
+    const raw = await P.loadState();
+    if (raw) state = merge(DEFAULT(), JSON.parse(raw));
+  } catch (e) { state = DEFAULT(); }
+  statsCache = null;
+}
+export function useStore() {
+  const [, set] = useState(0);
+  useEffect(() => { const f = () => set((n) => n + 1); subs.add(f); return () => subs.delete(f); }, []);
+  return state;
+}
+
+// ── 통계
+const COUNT_KINDS = { guided: 1, story: 1, timer: 1, breath: 1 };
+export function stats() {
+  if (statsCache) return statsCache;
+  const days = {}; // 날짜 → {sec, slots:{}}
+  const bySlot = { morning: 0, day: 0, night: 0 }, byKind = { guided: 0, story: 0, timer: 0, breath: 0 };
+  let sec = 0, sessions = 0;
+  for (const h of state.history) {
+    if (!COUNT_KINDS[h.kind] || h.sec < 30) continue;
+    const k = dateKey(new Date(h.at));
+    const d = (days[k] = days[k] || { sec: 0, n: 0, slots: {} });
+    d.sec += h.sec; d.n++; d.slots[h.slot] = 1;
+    sec += h.sec; sessions++;
+    if (bySlot[h.slot] != null) bySlot[h.slot]++;
+    byKind[h.kind]++;
+  }
+  const keys = Object.keys(days).sort();
+  let longest = 0, run = 0, prev = null;
+  for (const k of keys) {
+    run = prev && dateKey(addDays(parseKey(prev), 1)) === k ? run + 1 : 1;
+    if (run > longest) longest = run;
+    prev = k;
+  }
+  let streak = 0;
+  let cur = new Date();
+  if (!days[dateKey(cur)]) cur = addDays(cur, -1); // 오늘 아직 안 했어도 어제까지의 연속은 살아 있다
+  while (days[dateKey(cur)]) { streak++; cur = addDays(cur, -1); }
+  let fullDays = 0;
+  for (const k of keys) if (days[k].slots.morning && days[k].slots.day && days[k].slots.night) fullDays++;
+  let coursesDone = 0;
+  for (const c of COURSES) { const p = state.courses[c.id]; if (p && p.done && p.done.length >= c.days.length) coursesDone++; }
+  statsCache = { days, minutes: Math.round(sec / 60), sec, sessions, streak, longest, fullDays, bySlot, byKind, journal: state.journal.length, coursesDone, activeDays: keys.length };
+  return statsCache;
+}
+export function todaySlots() { const d = stats().days[dateKey()]; return d ? d.slots : {}; }
+export function todayMinutes() { const d = stats().days[dateKey()]; return d ? Math.round(d.sec / 60) : 0; }
+export function weekSeries() {
+  const out = [];
+  for (let i = 6; i >= 0; i--) { const d = addDays(new Date(), -i); const r = stats().days[dateKey(d)]; out.push({ d, min: r ? Math.round(r.sec / 60) : 0 }); }
+  return out;
+}
+export function challengeInfo() {
+  const c = state.challenge;
+  if (!c) return null;
+  const start = parseKey(c.start);
+  const stamps = [];
+  let done = 0;
+  for (let i = 0; i < CHALLENGE_DAYS; i++) { const k = dateKey(addDays(start, i)); const ok = !!stats().days[k]; if (ok) done++; stamps.push({ k, ok, past: k < dateKey(), today: k === dateKey() }); }
+  return { start: c.start, stamps, done, finished: dateKey() > dateKey(addDays(start, CHALLENGE_DAYS - 1)) };
+}
+
+// ── 동작
+function checkBadges(d) {
+  const s = stats();
+  const earned = [];
+  const b = Object.assign({}, d.badges);
+  for (const x of BADGES) if (!b[x.id] && x.test(s)) { b[x.id] = Date.now(); earned.push(x); }
+  d.badges = b;
+  return earned;
+}
+export const actions = {
+  set(key, val) { update((d) => { d.settings = Object.assign({}, d.settings, { [key]: val }); }); },
+  profile(patch) { update((d) => { d.profile = Object.assign({}, d.profile, patch); }); },
+  onboarded() { update((d) => { d.onboarded = true; }); },
+  // 명상 기록. 새로 얻은 배지 목록을 돌려준다.
+  log(entry) {
+    let earned = [];
+    const e = Object.assign({ id: uid(), at: Date.now(), slot: slotOf(), completed: true }, entry);
+    update((d) => { d.history = [e].concat(d.history).slice(0, 3000); });
+    update((d) => { earned = checkBadges(d); });
+    return { entry: e, earned };
+  },
+  pending(p) { if (p || state.pending) update((d) => { d.pending = p || null; }); },
+  toggleFav(sid) { update((d) => { d.favorites = d.favorites.indexOf(sid) >= 0 ? d.favorites.filter((x) => x !== sid) : [sid].concat(d.favorites); }); },
+  mood(v) { update((d) => { const k = dateKey(); d.moods = [{ k, v, at: Date.now() }].concat(d.moods.filter((m) => m.k !== k)).slice(0, 800); }); },
+  saveJournal(j) {
+    update((d) => {
+      if (j.id) d.journal = d.journal.map((x) => (x.id === j.id ? Object.assign({}, x, j, { edited: Date.now() }) : x));
+      else d.journal = [Object.assign({ id: uid(), at: Date.now(), mood: 0, tags: [], text: '', thanks: [] }, j)].concat(d.journal);
+    });
+    update((d) => { checkBadges(d); });
+  },
+  deleteJournal(id) { update((d) => { d.journal = d.journal.filter((x) => x.id !== id); }); },
+  reminder(id, patch) { update((d) => { d.reminders = d.reminders.map((r) => (r.id === id ? Object.assign({}, r, patch) : r)); }); P.reminders.set(getState().reminders); },
+  courseDay(cid, day) {
+    update((d) => {
+      const p = Object.assign({ start: Date.now(), done: [] }, d.courses[cid]);
+      if (p.done.indexOf(day) < 0) p.done = p.done.concat(day);
+      p.last = Date.now();
+      d.courses = Object.assign({}, d.courses, { [cid]: p });
+    });
+    update((d) => { checkBadges(d); });
+  },
+  courseReset(cid) { update((d) => { const c = Object.assign({}, d.courses); delete c[cid]; d.courses = c; }); },
+  challengeStart() { update((d) => { d.challenge = { start: dateKey() }; }); },
+  challengeStop() { update((d) => { d.challenge = null; }); },
+  saveMix(name, mix) { update((d) => { d.mixes = [{ id: uid(), name, mix }].concat(d.mixes).slice(0, 20); }); },
+  deleteMix(id) { update((d) => { d.mixes = d.mixes.filter((m) => m.id !== id); }); },
+  calibrate(cps) { update((d) => { const n = Math.min(40, (d.ttsCal.n || 0) + 1); d.ttsCal = { cps: +(d.ttsCal.cps + (cps - d.ttsCal.cps) / Math.min(n, 12)).toFixed(3), n }; }); },
+  exportJson() { return JSON.stringify({ app: 'dalsum', v: 1, exportedAt: new Date().toISOString(), state }, null, 1); },
+  importJson(text) {
+    const o = JSON.parse(text);
+    if (!o || o.app !== 'dalsum' || !o.state) throw new Error('달숨 백업 파일이 아니에요');
+    state = merge(DEFAULT(), o.state);
+    state.pending = null;
+    statsCache = null; persist(); subs.forEach((f) => f());
+    P.reminders.set(state.reminders);
+  },
+  reset() { state = DEFAULT(); state.onboarded = true; statsCache = null; persist(); subs.forEach((f) => f()); P.reminders.set(state.reminders); },
+};
