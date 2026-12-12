@@ -3,6 +3,12 @@
 name: ios
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'web/**', 'tools/**', 'package.json', 'package-lock.json', '.github/workflows/ios.yml']
+  pull_request:
+    branches: [main]
+    paths: ['ios/**', 'web/**', 'tools/**', 'package.json', 'package-lock.json', '.github/workflows/ios.yml']
 jobs:
   ipa:
     runs-on: macos-latest
@@ -10,7 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm install --no-audit --no-fund
       - run: node tools/build.mjs
       - run: bash ios/build.sh build/ios   # bash 로 불러 실행 권한 표시가 빠져 있어도 돌게 한다
@@ -18,3 +26,4 @@ jobs:
         with:
           name: dalsum-ipa
           path: build/ios/dalsum.ipa
+          if-no-files-found: error

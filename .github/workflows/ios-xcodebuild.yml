@@ -6,6 +6,12 @@
 name: ios-xcodebuild
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'web/**', 'tools/**', 'package.json', 'package-lock.json', '.github/workflows/ios-xcodebuild.yml']
+  pull_request:
+    branches: [main]
+    paths: ['ios/**', 'web/**', 'tools/**', 'package.json', 'package-lock.json', '.github/workflows/ios-xcodebuild.yml']
 jobs:
   archive:
     runs-on: macos-latest
@@ -13,7 +19,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm install --no-audit --no-fund
       - run: node tools/build.mjs
       - run: >
@@ -25,3 +33,4 @@ jobs:
         with:
           name: dalsum-xcarchive
           path: build/Dalsum.xcarchive
+          if-no-files-found: error
