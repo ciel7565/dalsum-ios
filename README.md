@@ -153,7 +153,7 @@ web/      화면과 로직 (Preact + JSX)
             img 풍경 그림과 달 지도 · fonts 줄인 글꼴
 ios/      WKWebView 껍데기 (Objective-C, main.m 한 파일): 오디오 엔진, TTS, 알림, 잠금 화면 조작
             Dalsum.xcodeproj/ Xcode 프로젝트 (타겟 Dalsum, iPhone 전용, iOS 15.0+)
-            AppIcon.xcassets/ 앱 아이콘 (1024 포함 12개 사이즈)
+            AppIcon.xcassets/AppIcon.appiconset/ 앱 아이콘 (1024 포함 12개 사이즈)
             Info.plist 번들 ID app.dalsum, 버전 1.2.0(3), 백그라운드 오디오
             build.sh Xcode 프로젝트 없이 clang으로 unsigned .ipa를 만드는 스크립트
             icons/ 원본 아이콘 PNG 5장 (60@2x/3x, 76@2x, 83.5@2x, 1024)
