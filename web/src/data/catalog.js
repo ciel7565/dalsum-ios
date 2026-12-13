@@ -24,16 +24,18 @@ export const LENGTHS = [
 
 // 대본을 [{t: 문장, p: 쉼(ms)}] 목록으로 펼친다. scale은 쉼 길이 배율.
 export function flatten(script, scale = 1) {
-  const out = [];
+  const out = []; let st = '', n = 0;   // st: 단계 이름표, n: 세는 숫자(연수 명상의 흐름 그림이 쓴다)
   const walk = (arr) => {
     for (const x of arr) {
-      if (typeof x === 'string') out.push({ t: x, p: 2500 });
+      if (typeof x === 'string') { out.push(st ? { t: x, p: 2500, st, n } : { t: x, p: 2500 }); n = 0; }
       else if (typeof x === 'number') { if (out.length) out[out.length - 1].p = Math.round(x * 1000); }
       else if (x && x.use && BLOCKS[x.use]) walk(BLOCKS[x.use]);
+      else if (x && x.st) st = x.st;
+      else if (x && x.n) n = x.n;
     }
   };
   walk(script);
-  return out.map((it) => ({ t: it.t, p: Math.max(800, Math.round(it.p <= 4000 ? it.p * (0.8 + 0.2 * scale) : it.p * scale)) }));
+  return out.map((it) => ({ ...it, p: Math.max(800, Math.round(it.p <= 4000 ? it.p * (0.8 + 0.2 * scale) : it.p * scale)) }));
 }
 // 한 문장을 읽는 데 걸리는 시간 추정(ms). cps = 초당 음절 수(기기 음성에 맞춰 보정됨)
 export function speakMs(text, cps = 5, rate = 1) {
@@ -52,7 +54,7 @@ export function sessionMinutes(s, scale = 1, cps = 5, rate = 0.9) {
 const POOL = {
   morning: ['m-wake', 'm-intent', 'm-light', 'b-anchor', 'k-three', 'b-long'],
   day: ['w-reset', 'c-ground', 'w-eyes', 'b-count', 'y-shoulder', 'c-name', 'w-before', 'c-wave', 'k-wish', 'h-weight'],
-  night: ['s-down', 't-train', 's-body', 'h-enough', 't-island', 's-count', 'y-scan', 't-forest'],
+  night: ['x-yeonsu', 's-down', 't-train', 's-body', 'h-enough', 't-island', 's-count', 'y-scan', 't-forest'],
 };
 export function todayPicks(date = new Date()) {
   const d = dayIndex(date);
@@ -109,6 +111,15 @@ export const COURSES = [
     ['b-anchor', '바쁜 날에도 돌아올 자리가 있으면 덜 흔들립니다. 숨의 닻을 다시 내립니다.'],
   ] },
 ];
+COURSES.push({ id: 'yeonsu7', title: '연수로 씻는 일주일', sub: '7일 동안 잠들기 전 몸과 마음 씻어 내기', hue: 38, days: [
+  ['y-scan', '연수 명상의 첫걸음은 몸의 힘을 빼는 일입니다. 오늘은 몸을 천천히 살피는 연습만 합니다.'],
+  ['x-yeonsu', '오늘은 연수 명상을 처음부터 끝까지 따라가 봅니다. 잘 그려지지 않아도 괜찮습니다.'],
+  ['s-down', '하루를 내려놓는 연습입니다. 내려놓을수록 연수가 흘러갈 자리가 넓어집니다.'],
+  ['x-yeonsu', '오늘은 녹아 흐르는 따뜻함에 마음을 둡니다. 이마에서 머리로, 서두르지 않습니다.'],
+  ['s-body', '몸 구석구석에 주의를 보내는 힘을 기릅니다. 내일의 연수가 더 또렷해집니다.'],
+  ['x-yeonsu', '오늘은 발끝에서 떨어지는 물방울에 하루의 무거움을 실어 보냅니다.'],
+  ['x-yeonsu', '일주일의 마지막 날입니다. 감사를 전하는 끝부분에 오래 머물러 보세요.'],
+] });
 export const courseById = (id) => COURSES.find((c) => c.id === id);
 export const CHALLENGE_DAYS = 21;
 
