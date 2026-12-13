@@ -1,3 +1,4 @@
+import { plusLocked } from '../plus.js';
 // 여러 화면에서 함께 쓰는 부품
 import { Icon } from './icons.jsx';
 import { Cover } from './art.jsx';
@@ -79,7 +80,7 @@ export function SessionRow({ s, sub, right, onClick }) {
     <button type="button" class="srow" onClick={onClick || (() => nav.sheet('session', { id: s.id }))}>
       <Cover id={s.id} hue={cat.hue} motif={cat.motif} size={52} />
       <span class="srow-main">
-        <b>{s.title}{s.isNew && <em class="tag">새로</em>}</b>
+        <b>{s.title}{s.isNew && <em class="tag">새로</em>}{plusLocked('sessions', s.id) && <em class="tag tag-plus">플러스</em>}</b>
         <span>{sub || s.desc}</span>
       </span>
       <span class="srow-meta">{right || (s.kind === 'story' ? '이야기 · ' : '') + minsOf(s) + '분'}</span>
