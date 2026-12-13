@@ -1,3 +1,4 @@
+import { dateLine } from '../../i18n.js';
 import { useState } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
 import { Cover, MoodFace, MoonGlyph } from '../art.jsx';
@@ -39,7 +40,7 @@ export function Home() {
   return (
     <div class="screen home">
       <header class="top">
-        <span class="top-date">{now.getMonth() + 1}월 {now.getDate()}일 {WEEK[now.getDay()]}요일</span>
+        <span class="top-date" translate="no">{dateLine(now, `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEK[now.getDay()]}요일`)}</span>
         <span class="top-actions">
           <button class="icon-btn" onClick={() => nav.push('reminders')} aria-label="알림 설정"><Icon name="bell" /></button>
           <button class="icon-btn" onClick={() => nav.push('settings')} aria-label="설정"><Icon name="sliders" /></button>
