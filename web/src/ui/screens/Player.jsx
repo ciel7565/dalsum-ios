@@ -9,6 +9,7 @@ import { MOODS, PHASE_NAMES, SESSIONS, sessionById, todayPicks } from '../../dat
 import { fmtClock, slotOf, moonPhase } from '../../lib/util.js';
 import { P } from '../../platform.js';
 import { Moon3D } from '../../fx/Moon3D.jsx';
+import { YeonsuFlow, stageItem } from '../YeonsuFlow.jsx';
 import { moondust } from '../../fx/particles.js';
 import { motion } from '../../fx/motion.js';
 import { LiveScene } from '../../fx/Scene.jsx';
@@ -146,7 +147,7 @@ export function PlayerOverlay() {
             <circle cx="140" cy={140 - R} r="7" class="ring-halo" /><circle cx="140" cy={140 - R} r="2.6" class="ring-head" />
           </g>
         </svg>
-        {b ? <BreathOrb /> : bg ? null : <div class="orb breathe"><Moon3D layer="player" size={g ? 190 : 170} phase={g ? moonPhase().phase : 0.5} detail={g ? 1 : 0.3} still={!playing && !ending} /></div>}
+        {b ? <BreathOrb /> : stageItem(ps) ? <YeonsuFlow it={stageItem(ps)} veil={!!bg} /> : bg ? null : <div class="orb breathe"><Moon3D layer="player" size={g ? 190 : 170} phase={g ? moonPhase().phase : 0.5} detail={g ? 1 : 0.3} still={!playing && !ending} /></div>}
         {t && <div class="stage-num" aria-live="off"><b>{fmtClock(ps.dur ? Math.max(0, ps.dur - ps.pos) : ps.pos)}</b><span>{ps.dur ? '남음' : '지남'}</span></div>}
         {b && ph && <div class="stage-num"><b class="word">{ph.i < 0 ? '준비' : PHASE_NAMES[ph.i]}</b><span>{Math.max(1, Math.ceil(ph.left))}</span></div>}
       </div>
