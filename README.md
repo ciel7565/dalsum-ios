@@ -12,7 +12,7 @@ Android 판은 별도 저장소입니다.
 | 항목 | 값 |
 | --- | --- |
 | 앱 버전 | 1.3.0 (`MARKETING_VERSION` / `CFBundleShortVersionString`) |
-| 빌드 번호 | 3 (`CURRENT_PROJECT_VERSION` / `CFBundleVersion`) |
+| 빌드 번호 | 5 (`CURRENT_PROJECT_VERSION` / `CFBundleVersion`) |
 | 번들 ID | `app.dalsum` |
 | 최소 iOS | 15.0 (`IPHONEOS_DEPLOYMENT_TARGET` / `MinimumOSVersion`) |
 | 대상 기기 | iPhone 전용 (`TARGETED_DEVICE_FAMILY = 1`) |
