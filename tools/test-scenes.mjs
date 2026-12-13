@@ -138,11 +138,11 @@ await S.step('명상 화면 뒤의 풍경 · 풍경 고르기', async () => {
   await back();
 });
 
-await S.step('새 명상 세 편 · 명상에 맞는 풍경', async () => {
+await S.step('새 명상 네 편 · 명상에 맞는 풍경', async () => {
   await T.tap('둘러보기', { within: '.tabbar', exact: true });
   await T.tap('새로 나온', { within: '.filters', exact: true }); await T.sleep(300);
   const titles = await page.$$eval('.srow', (els) => els.filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.innerText));
-  S.check(titles.length === 3 && ['새벽 바다 앞에서', '안개 능선을 바라보며', '달항아리처럼'].every((t) => titles.some((x) => x.includes(t))), '새로 나온 명상이 세 편이 아니다: ' + titles.length);
+  S.check(titles.length === 4 && ['새벽 바다 앞에서', '안개 능선을 바라보며', '달항아리처럼'].every((t) => titles.some((x) => x.includes(t))), '새로 나온 명상이 네 편이 아니다: ' + titles.length);
   await T.tap('달항아리처럼', { within: '.screen' }); await T.waitSel('.sheet');
   await T.tap('시작하기', { within: '.sheet' }); await T.waitSel('.player.guided');
   S.check(!!(await page.$('.player-scn[data-scene="moon-jar"]')), '달항아리 명상에 달항아리 풍경이 깔리지 않는다');
