@@ -20,6 +20,8 @@ import { SceneryPage, SceneSheet } from './ui/screens/Scenery.jsx';
 import { MoonPage } from './ui/screens/MoonPage.jsx';
 import { setCovered } from './fx/gl.js';
 import { motion } from './fx/motion.js';
+import { setLang, guessLang, onLang } from './i18n.js';
+import { PlusHost } from './ui/Plus.jsx';
 
 const TABS = [['home', '오늘', 'today', Home], ['explore', '둘러보기', 'compass', Explore], ['programs', '과정', 'path', Programs], ['journal', '일기', 'book', Journal], ['me', '나', 'user', Me]];
 const PAGES = { category: CategoryPage, course: CoursePage, journalEdit: JournalEdit, badges: BadgesPage, favorites: FavoritesPage, history: HistoryPage, settings: SettingsPage, reminders: RemindersPage, about: AboutPage, timer: TimerPage, breath: BreathPage, sounds: SoundsPage, scenery: SceneryPage, moon: MoonPage };
@@ -87,6 +89,7 @@ function App() {
       <PlayerOverlay />
       {u.sheet && u.sheet.name === 'session' && <SessionSheet key={u.sheet.key} {...u.sheet.props} />}
       {u.sheet && u.sheet.name === 'sceneSet' && <SceneSheet />}
+      <PlusHost />
       {u.confirm && <Confirm />}
       {u.toast && <div class="toast" role="status" key={u.toast.key}>{u.toast.msg}</div>}
     </div>
@@ -115,6 +118,10 @@ async function boot() {
   engine.warm([getState().settings.bell, 'chime']);
   document.documentElement.classList.add('k-' + P.kind);
   applyTheme(); // 첫 화면이 그려지기 전에 밝기·움직임 수준을 정해 둔다
+  // 고른 언어(없으면 기기 언어)의 번역 꾸러미를 먼저 불러 첫 화면부터 그 언어로 보이게 한다. 늦어지면 기다리지 않는다.
+  const want = getState().settings.lang || guessLang();
+  if (want !== 'ko') await Promise.race([setLang(want), new Promise((r) => setTimeout(r, 1200))]);
+  onLang(() => update(() => {}));   // 언어가 바뀌면 화면을 다시 그린다(직접 번역해 쓰는 곳들이 따라오게)
   render(<App />, document.getElementById('app'));
 }
 boot();
