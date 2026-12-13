@@ -1,4 +1,4 @@
-# 달숨 (Dalsum) — iOS 1.2.0
+# 달숨 (Dalsum) — iOS 1.3.0
 
 혼자 쓰려고 만든 오프라인 명상 앱입니다. 이름·화면·그림·소리·안내 글을 모두 새로 만들었고,
 로그인·광고·인터넷 연결이 없습니다. 기록과 일기는 기기 안에만 저장됩니다.
@@ -11,7 +11,7 @@ Android 판은 별도 저장소입니다.
 
 | 항목 | 값 |
 | --- | --- |
-| 앱 버전 | 1.2.0 (`MARKETING_VERSION` / `CFBundleShortVersionString`) |
+| 앱 버전 | 1.3.0 (`MARKETING_VERSION` / `CFBundleShortVersionString`) |
 | 빌드 번호 | 3 (`CURRENT_PROJECT_VERSION` / `CFBundleVersion`) |
 | 번들 ID | `app.dalsum` |
 | 최소 iOS | 15.0 (`IPHONEOS_DEPLOYMENT_TARGET` / `MinimumOSVersion`) |
@@ -153,8 +153,8 @@ web/      화면과 로직 (Preact + JSX)
             img 풍경 그림과 달 지도 · fonts 줄인 글꼴
 ios/      WKWebView 껍데기 (Objective-C, main.m 한 파일): 오디오 엔진, TTS, 알림, 잠금 화면 조작
             Dalsum.xcodeproj/ Xcode 프로젝트 (타겟 Dalsum, iPhone 전용, iOS 15.0+)
-            AppIcon.xcassets/AppIcon.appiconset/ 앱 아이콘 (1024 포함 12개 사이즈)
-            Info.plist 번들 ID app.dalsum, 버전 1.2.0(3), 백그라운드 오디오
+            AppIcon.xcassets/ 앱 아이콘 (1024 포함 12개 사이즈)
+            Info.plist 번들 ID app.dalsum, 버전 1.3.0(5), 백그라운드 오디오
             build.sh Xcode 프로젝트 없이 clang으로 unsigned .ipa를 만드는 스크립트
             icons/ 원본 아이콘 PNG 5장 (60@2x/3x, 76@2x, 83.5@2x, 1024)
 tools/    빌드·시험 도구. build.mjs가 웹 소스를 dist/www로 만든다
@@ -187,7 +187,7 @@ node tools/test-moon.mjs    # 달 위상 계산(화면 없이 돕니다)
   실제 Chrome을 띄워 버튼을 누르는 방식입니다.
 - Java와 Objective-C 코드는 오류 없이 컴파일됩니다. Objective-C는 `-Wall` 기준 경고 0건
   (오래된 API·지원 버전 경고 두 종류는 꺼 둔 상태).
-- IPA(기존 clang 빌드): 압축 무결성, arm64 실행 파일 형식, 최소 iOS 15.0, 버전 1.2.0(3),
+- IPA(기존 clang 빌드): 압축 무결성, arm64 실행 파일 형식, 최소 iOS 15.0, 버전 1.3.0(5),
   안에 든 웹 파일이 빌드 결과와 같습니다.
 
 **못 했습니다. 이 작업은 Linux VM에서 했고, 맥·Xcode·아이폰이 없었습니다.**
