@@ -1,0 +1,423 @@
+# A묶음: 짧은 말과 첫 화면. 열쇠번호|번역…
+@ en ja zh-Hans es fr de pt ru
+0|Singing bowl|シンギングボウル|颂钵|Cuenco tibetano|Bol chantant|Klangschale|Taça tibetana|Поющая чаша
+1|Low bell|低い鐘|低沉钟声|Campana grave|Cloche grave|Tiefe Glocke|Sino grave|Низкий колокол
+2|Clear chime|澄んだチャイム|清脆风铃|Carillón claro|Carillon clair|Helles Glockenspiel|Carrilhão claro|Чистый перезвон
+3|Moktak|木魚|木鱼|Moktak|Moktak|Moktak|Moktak|Моктак
+4|Soft tone|やわらかな音|柔和音|Tono suave|Ton doux|Sanfter Ton|Tom suave|Мягкий тон
+5|Nature|自然|自然|Naturaleza|Nature|Natur|Natureza|Природа
+6|Everyday|日常|日常|Cotidiano|Quotidien|Alltag|Cotidiano|Быт
+7|Noise|ノイズ|噪音|Ruido|Bruit|Rauschen|Ruído|Шум
+8|Music|音楽|音乐|Música|Musique|Musik|Música|Музыка
+9|Gentle rain|静かな雨|细雨|Lluvia suave|Pluie douce|Sanfter Regen|Chuva suave|Тихий дождь
+11|Shower and distant thunder|夕立と遠雷|阵雨与远雷|Chaparrón y trueno lejano|Averse et tonnerre lointain|Schauer und ferner Donner|Aguaceiro e trovão distante|Ливень и дальний гром
+13|Night sea waves|夜の海の波|夜海浪涛|Olas del mar nocturno|Vagues de la mer nocturne|Nächtliche Meereswellen|Ondas do mar à noite|Волны ночного моря
+15|Forest stream|森の小川|林间溪流|Arroyo del bosque|Ruisseau en forêt|Waldbach|Riacho na floresta|Лесной ручей
+17|Hilltop wind|丘の風|山丘的风|Viento en la colina|Vent sur la colline|Wind am Hügel|Vento na colina|Ветер на холме
+19|Campfire|焚き火|篝火|Hoguera|Feu de camp|Lagerfeuer|Fogueira|Костёр
+21|Dawn forest|夜明けの森|黎明森林|Bosque al alba|Forêt à l'aube|Wald im Morgengrauen|Floresta ao amanhecer|Лес на рассвете
+23|Summer night crickets|夏の夜の虫の声|夏夜虫鸣|Grillos de noche de verano|Grillons d'une nuit d'été|Grillen in der Sommernacht|Grilos de noite de verão|Сверчки летней ночью
+25|Cave droplets|洞窟のしずく|洞穴水滴|Gotas en la cueva|Gouttes dans la grotte|Tropfen in der Höhle|Gotas na caverna|Капли в пещере
+27|Night train|夜汽車|夜行列车|Tren nocturno|Train de nuit|Nachtzug|Trem noturno|Ночной поезд
+29|Fan breeze|扇風機の風|风扇的风|Brisa del ventilador|Souffle du ventilateur|Ventilatorwind|Brisa do ventilador|Ветерок вентилятора
+31|Cat purring|猫のゴロゴロ|猫咪呼噜|Ronroneo de gato|Ronronnement de chat|Katzenschnurren|Ronronar de gato|Мурлыканье кошки
+33|White noise|ホワイトノイズ|白噪音|Ruido blanco|Bruit blanc|Weißes Rauschen|Ruído branco|Белый шум
+35|Pink noise|ピンクノイズ|粉红噪音|Ruido rosa|Bruit rose|Rosa Rauschen|Ruído rosa|Розовый шум
+37|Brown noise|ブラウンノイズ|棕色噪音|Ruido marrón|Bruit brun|Braunes Rauschen|Ruído marrom|Коричневый шум
+40|Dawn mist|夜明けの霧|晨雾|Niebla del alba|Brume de l'aube|Morgennebel|Névoa do amanhecer|Рассветный туман
+42|Deep night|深い夜|深夜|Noche profunda|Nuit profonde|Tiefe Nacht|Noite profunda|Глубокая ночь
+44|Starlight|星明かり|星光|Luz de estrellas|Lueur des étoiles|Sternenlicht|Luz das estrelas|Звёздный свет
+46|Still water|静かな水|静水|Agua en calma|Eau calme|Stilles Wasser|Água calma|Тихая вода
+48|Morning start|朝をひらく|开启清晨|Abrir la mañana|Ouvrir le matin|Den Morgen beginnen|Abrir a manhã|Начало утра
+49|Steady your breath|呼吸を整える|调整呼吸|Calmar la respiración|Poser son souffle|Atem beruhigen|Acalmar a respiração|Выровнять дыхание
+50|Easing anxiety|不安をしずめる|平复焦虑|Calmar la ansiedad|Apaiser l'anxiété|Angst beruhigen|Acalmar a ansiedade|Унять тревогу
+51|When the heart is heavy|心が重いとき|心情沉重时|Cuando pesa el ánimo|Quand le cœur est lourd|Wenn das Herz schwer ist|Quando o coração pesa|Когда на душе тяжело
+52|Gratitude and kindness|感謝とやさしさ|感恩与温柔|Gratitud y ternura|Gratitude et douceur|Dankbarkeit und Güte|Gratidão e ternura|Благодарность и доброта
+53|A pause at work|仕事の合間に|工作间隙|Una pausa en el trabajo|Une pause au travail|Kurze Pause bei der Arbeit|Uma pausa no trabalho|Пауза в работе
+54|Body scan|体を見つめる|觉察身体|Escuchar el cuerpo|Écouter le corps|Körper wahrnehmen|Observar o corpo|Внимание к телу
+55|Before sleep|眠る前に|入睡前|Antes de dormir|Avant de dormir|Vor dem Einschlafen|Antes de dormir|Перед сном
+56|Short|短め|短|Corta|Court|Kurz|Curta|Коротко
+57|Normal|ふつう|适中|Normal|Normal|Normal|Normal|Обычно
+58|Long|長め|长|Larga|Long|Lang|Longa|Долго
+59|Very long|とても長め|很长|Muy larga|Très long|Sehr lang|Muito longa|Очень долго
+60|Really struggling|とてもつらい|很难受|Muy mal|Très difficile|Sehr schwer|Muito difícil|Очень тяжело
+61|A bit low|少し沈んでいる|有点低落|Algo decaído|Un peu abattu|Etwas gedrückt|Um pouco para baixo|Немного подавленно
+62|So-so|まあまあ|一般般|Regular|Comme ci comme ça|Geht so|Mais ou menos|Так себе
+63|Okay|大丈夫|还不错|Bien|Ça va|Ganz gut|Bem|Нормально
+64|Great|とてもいい|非常好|Muy bien|Très bien|Sehr gut|Muito bem|Отлично
+65|Calm|静けさ|平静|Calma|Calme|Ruhe|Calma|Покой
+66|Grateful|感謝|感激|Gratitud|Gratitude|Dankbarkeit|Gratidão|Благодарность
+67|Excited|ときめき|期待|Ilusión|Enthousiasme|Vorfreude|Entusiasmo|Предвкушение
+68|Proud|充実感|满足|Satisfacción|Fierté|Stolz|Orgulho|Гордость
+69|Tired|疲れ|疲惫|Cansancio|Fatigue|Müdigkeit|Cansaço|Усталость
+70|Worry|心配|担心|Preocupación|Inquiétude|Sorge|Preocupação|Беспокойство
+71|Impatience|焦り|急躁|Impaciencia|Impatience|Ungeduld|Impaciência|Нетерпение
+72|Hurt|がっかり|失落|Decepción|Déception|Enttäuschung|Mágoa|Обида
+73|Lonely|さみしさ|孤独|Soledad|Solitude|Einsamkeit|Solidão|Одиночество
+74|Stifled|もどかしさ|憋闷|Agobio|Oppression|Beklemmung|Sufoco|Стеснённость
+75|Angry|怒り|生气|Enfado|Colère|Wut|Raiva|Злость
+76|Numb|淡々|平淡|Indiferencia|Indifférence|Gleichmut|Indiferença|Безразличие
+77|First steps in meditation|はじめての瞑想|初识冥想|Primeros pasos en la meditación|Premiers pas en méditation|Erste Schritte der Meditation|Primeiros passos na meditação|Первые шаги в медитации
+86|Nights of easier sleep|眠りがやすらぐ夜|安眠之夜|Noches de mejor sueño|Des nuits au sommeil apaisé|Nächte mit ruhigerem Schlaf|Noites de sono tranquilo|Ночи спокойного сна
+93|Stepping back from anxiety|不安と距離をおく|与焦虑保持距离|Tomar distancia de la ansiedad|Prendre du recul face à l'anxiété|Abstand zur Angst|Tomar distância da ansiedade|Дистанция от тревоги
+102|Being kind to myself|自分にやさしくなる|善待自己|Ser amable conmigo|Être doux avec soi|Freundlich zu mir selbst|Ser gentil comigo|Доброта к себе
+109|Breathing space at work|職場でひと息|工作中喘口气|Un respiro en el trabajo|Souffler au travail|Durchatmen bei der Arbeit|Um respiro no trabalho|Передышка на работе
+116|A week of Yeonsu cleansing|軟酥で洗い流す一週間|软酥净化一周|Una semana de limpieza Yeonsu|Une semaine de purification Yeonsu|Eine Woche Yeonsu-Reinigung|Uma semana de limpeza Yeonsu|Неделя очищения Ёнсу
+125|Calm {}·{}|ゆったり {}·{}|舒缓 {}·{}|Calma {}·{}|Calme {}·{}|Ruhig {}·{}|Calma {}·{}|Спокойно {}·{}
+131|Even {}·{}|均等に {}·{}|均匀 {}·{}|Uniforme {}·{}|Régulier {}·{}|Gleichmäßig {}·{}|Uniforme {}·{}|Ровно {}·{}
+135|Inhale|吸う|吸气|Inhalar|Inspirer|Einatmen|Inspirar|Вдох
+136|Hold|止める|屏息|Retener|Retenir|Halten|Segurar|Задержка
+137|Exhale|吐く|呼气|Exhalar|Expirer|Ausatmen|Expirar|Выдох
+190|Short, but every day|短くても毎日|虽短但每天|Breve, pero a diario|Court, mais chaque jour|Kurz, aber täglich|Curto, mas todo dia|Коротко, но каждый день
+198|First breath|はじめの一息|初次呼吸|Primer aliento|Premier souffle|Erster Atemzug|Primeiro fôlego|Первый вдох
+199|Finished your first meditation|はじめての瞑想を終えました|完成了第一次冥想|Terminaste tu primera meditación|Première méditation terminée|Erste Meditation abgeschlossen|Você concluiu a primeira meditação|Первая медитация завершена
+200|Three days in a row|3日連続|连续三天|Tres días seguidos|Trois jours de suite|Drei Tage in Folge|Três dias seguidos|Три дня подряд
+202|Seven days in a row|7日連続|连续七天|Siete días seguidos|Sept jours de suite|Sieben Tage in Folge|Sete dias seguidos|Семь дней подряд
+203|Twenty-one days|21日|二十一天|Veintiún días|Vingt et un jours|Einundzwanzig Tage|Vinte e um dias|Двадцать один день
+204|Tenth sitting|10回目の座|第十次静坐|Décima sesión|Dixième séance|Zehnte Sitzung|Décima sessão|Десятая сессия
+206|Fiftieth sitting|50回目の座|第五十次静坐|Sesión cincuenta|Cinquantième séance|Fünfzigste Sitzung|Quinquagésima sessão|Пятидесятая сессия
+207|One hour|1時間|一小时|Una hora|Une heure|Eine Stunde|Uma hora|Один час
+209|Ten hours|10時間|十小时|Diez horas|Dix heures|Zehn Stunden|Dez horas|Десять часов
+210|A full day|まる一日|完整的一天|Un día entero|Une journée entière|Ein ganzer Tag|Um dia inteiro|Целый день
+212|Morning person|朝型の人|晨型人|Persona de mañana|Lève-tôt|Morgenmensch|Pessoa matinal|Жаворонок
+213|{} morning sessions|朝の瞑想 {}回|晨间冥想{}次|{} meditaciones matutinas|{} méditations du matin|{} Morgenmeditationen|{} meditações matinais|Утренних медитаций: {}
+214|Night owl|夜型の人|夜型人|Persona nocturna|Couche-tard|Nachtmensch|Pessoa noturna|Сова
+215|{} night sessions|夜の瞑想 {}回|夜间冥想{}次|{} meditaciones nocturnas|{} méditations du soir|{} Abendmeditationen|{} meditações noturnas|Вечерних медитаций: {}
+216|A mindful record|記録する心|用心记录|Mente que registra|L'esprit qui note|Achtsam notiert|Mente que registra|Внимательные записи
+218|To the end|最後まで|坚持到底|Hasta el final|Jusqu'au bout|Bis zum Ende|Até o fim|До конца
+220|Breath master|呼吸の達人|呼吸达人|Maestro de la respiración|Maître du souffle|Atemmeister|Mestre da respiração|Мастер дыхания
+221|{} breathing sessions|呼吸練習 {}回|呼吸练习{}次|{} prácticas de respiración|{} exercices de respiration|{} Atemübungen|{} práticas de respiração|Дыхательных практик: {}
+222|Dawn sea|夜明けの海|黎明之海|Mar al alba|Mer à l'aube|Meer im Morgengrauen|Mar ao amanhecer|Море на рассвете
+223|Moonlit sea|月明かりの海|月光之海|Mar a la luz de la luna|Mer au clair de lune|Meer im Mondlicht|Mar ao luar|Море в лунном свете
+224|Evening island|夕暮れの島|黄昏小岛|Isla al atardecer|Île au crépuscule|Insel am Abend|Ilha ao entardecer|Вечерний остров
+225|Misty ridge|霧の稜線|雾中山脊|Cresta en la niebla|Crête dans la brume|Nebliger Bergkamm|Serra na névoa|Хребет в тумане
+226|Dawn lake|夜明けの湖|黎明湖畔|Lago al alba|Lac à l'aube|See im Morgengrauen|Lago ao amanhecer|Озеро на рассвете
+227|Starry night|星の夜|星夜|Noche estrellada|Nuit étoilée|Sternennacht|Noite estrelada|Звёздная ночь
+228|Ripples|さざ波|水波|Ondas|Ondulations|Wellen|Ondulações|Рябь
+229|Snowy night|雪の降る夜|雪夜|Noche de nieve|Nuit de neige|Schneenacht|Noite de neve|Снежная ночь
+230|Rainy window|雨の窓|雨窗|Ventana con lluvia|Fenêtre sous la pluie|Fenster im Regen|Janela com chuva|Окно в дождь
+231|Moon jar|月壺|月亮罐|Jarrón luna|Jarre de lune|Mondvase|Jarro lua|Лунный кувшин
+232|Sunlit room|日の差す部屋|洒满阳光的房间|Habitación soleada|Chambre ensoleillée|Sonniges Zimmer|Quarto ensolarado|Солнечная комната
+233|Sand ripples|砂の紋|沙纹|Surcos de arena|Rides de sable|Sandmuster|Ondas de areia|Узоры на песке
+234|First breath on waking|目覚めの一息|醒来的第一次呼吸|Primer aliento al despertar|Premier souffle au réveil|Erster Atemzug am Morgen|Primeiro fôlego ao acordar|Первый вдох после пробуждения
+236|One thing for today|今日のひとつ|今天的一件事|Una cosa para hoy|Une chose pour aujourd'hui|Eine Sache für heute|Uma coisa para hoje|Одно дело на сегодня
+238|Letting in morning light|朝の光を迎える|迎接晨光|Dejar entrar la luz|Laisser entrer la lumière|Morgenlicht hereinlassen|Deixar a luz entrar|Впустить утренний свет
+240|Where the breath lands|息が届くところ|呼吸所及之处|Donde llega el aliento|Là où le souffle se pose|Wo der Atem ankommt|Onde o fôlego chega|Куда доходит дыхание
+242|Counting breaths|呼吸を数える|数息|Contar respiraciones|Compter les souffles|Atemzüge zählen|Contar respirações|Счёт дыханий
+244|Long exhale|長い吐く息|悠长呼气|Exhalación larga|Longue expiration|Langes Ausatmen|Expiração longa|Долгий выдох
+250|Naming it|名前をつける|为情绪命名|Ponerle nombre|Mettre un nom|Benennen|Dar um nome|Назвать по имени
+256|Three good things|ありがたいこと三つ|三件感恩的事|Tres cosas que agradecer|Trois gratitudes|Drei Dinge zum Danken|Três coisas a agradecer|Три благодарности
+258|Sending kind wishes|やさしい願いを送る|送出温柔祝愿|Enviar buenos deseos|Envoyer des vœux bienveillants|Gute Wünsche senden|Enviar bons desejos|Послать добрые пожелания
+260|{}-minute pause|{}分の小休止|暂停{}分钟|Pausa de {} min|Pause de {} min|{} Minuten Pause|Pausa de {} min|Пауза {} мин
+262|Eyes off the screen|画面から目を離す|让眼睛离开屏幕|Apartar la vista de la pantalla|Quitter l'écran des yeux|Blick vom Bildschirm lösen|Tirar os olhos da tela|Отвести взгляд от экрана
+264|Before something important|大事なことの前に|重要事情之前|Antes de algo importante|Avant un moment important|Vor etwas Wichtigem|Antes de algo importante|Перед важным делом
+266|From head to toe|頭からつま先まで|从头到脚|De la cabeza a los pies|De la tête aux pieds|Von Kopf bis Fuß|Da cabeça aos pés|С головы до пят
+268|Releasing neck and shoulders|首と肩をゆるめる|放松颈肩|Soltar cuello y hombros|Détendre nuque et épaules|Nacken und Schultern lösen|Soltar pescoço e ombros|Расслабить шею и плечи
+270|Setting the day down|一日を手放す|放下这一天|Soltar el día|Déposer la journée|Den Tag loslassen|Soltar o dia|Отпустить день
+274|Counting down to sleep|逆に数えて眠る|倒数入眠|Dormirse contando hacia atrás|S'endormir en comptant à rebours|Rückwärts zählend einschlafen|Adormecer em contagem regressiva|Засыпать под обратный счёт
+276|The slow night train|夜汽車はゆっくり|夜车缓缓|El tren nocturno va despacio|Le train de nuit, lentement|Der Nachtzug fährt langsam|O trem noturno, devagar|Ночной поезд идёт не спеша
+278|Evening in an island village|島の村の夕べ|海岛村庄的傍晚|Atardecer en un pueblo isleño|Soir dans un village insulaire|Abend im Inseldorf|Entardecer numa vila da ilha|Вечер в островной деревне
+282|Before the dawn sea|夜明けの海を前に|面对黎明之海|Frente al mar del alba|Face à la mer de l'aube|Vor dem Meer im Morgengrauen|Diante do mar ao amanhecer|Перед морем на рассвете
+286|Like a moon jar|月壺のように|如月亮罐|Como un jarrón luna|Comme une jarre de lune|Wie eine Mondvase|Como um jarro lua|Как лунный кувшин
+288|Yeonsu meditation|軟酥の瞑想|软酥冥想|Meditación Yeonsu|Méditation Yeonsu|Yeonsu-Meditation|Meditação Yeonsu|Медитация Ёнсу
+289|Wash away the day's fatigue with a warmth that melts and flows, then drift to sleep|溶けて流れるぬくもりで一日の疲れを洗い流し、眠りにつきます|用融化流淌的温暖洗去一天的疲惫，然后入睡|Lava el cansancio del día con una calidez que se derrite y fluye, y ve a dormir|Lavez la fatigue du jour dans une chaleur qui fond et s'écoule, puis endormez-vous|Spüle die Müdigkeit des Tages mit schmelzender, fließender Wärme fort und schlafe ein|Lave o cansaço do dia com um calor que derrete e flui, e adormeça|Смойте дневную усталость тающим, текучим теплом и засыпайте
+290|New moon|新月|朔|Luna nueva|Nouvelle lune|Neumond|Lua nova|Новолуние
+291|First quarter|上弦|上弦|Cuarto creciente|Premier quartier|Erstes Viertel|Quarto crescente|Первая четверть
+292|Full moon|満月|望|Luna llena|Pleine lune|Vollmond|Lua cheia|Полнолуние
+293|Last quarter|下弦|下弦|Cuarto menguante|Dernier quartier|Letztes Viertel|Quarto minguante|Последняя четверть
+294|Waxing crescent|三日月|蛾眉月|Luna creciente|Premier croissant|Zunehmende Sichel|Lua crescente|Молодой месяц
+295|First quarter moon|上弦の月|上弦月|Cuarto creciente|Premier quartier|Zunehmender Halbmond|Quarto crescente|Первая четверть
+296|Waxing gibbous|満ちていく月|盈凸月|Gibosa creciente|Gibbeuse croissante|Zunehmender Mond|Gibosa crescente|Растущая луна
+297|Full moon|満月|满月|Luna llena|Pleine lune|Vollmond|Lua cheia|Полная луна
+298|Waning gibbous|欠けていく月|亏凸月|Gibosa menguante|Gibbeuse décroissante|Abnehmender Mond|Gibosa minguante|Убывающая луна
+299|Last quarter moon|下弦の月|下弦月|Cuarto menguante|Dernier quartier|Abnehmender Halbmond|Quarto minguante|Последняя четверть
+300|Waning crescent|有明の月|残月|Luna menguante|Dernier croissant|Abnehmende Sichel|Lua minguante|Старый месяц
+301|Sun|日|日|Dom|Dim|So|Dom|Вс
+302|Mon|月|一|Lun|Lun|Mo|Seg|Пн
+303|Tue|火|二|Mar|Mar|Di|Ter|Вт
+304|Wed|水|三|Mié|Mer|Mi|Qua|Ср
+305|Thu|木|四|Jue|Jeu|Do|Qui|Чт
+306|Fri|金|五|Vie|Ven|Fr|Sex|Пт
+307|Sat|土|六|Sáb|Sam|Sa|Sáb|Сб
+308|Under {} min|{}分未満|不到{}分钟|Menos de {} min|Moins de {} min|Unter {} Min.|Menos de {} min|Меньше {} мин
+309|{} min|{}分|{}分钟|{} min|{} min|{} Min.|{} min|{} мин
+310|{} h {} min|{}時間{}分|{}小时{}分钟|{} h {} min|{} h {} min|{} Std. {} Min.|{} h {} min|{} ч {} мин
+311|{} h|{}時間|{}小时|{} h|{} h|{} Std.|{} h|{} ч
+313|AM|午前|上午|a. m.|AM|vorm.|AM|AM
+314|PM|午後|下午|p. m.|PM|nachm.|PM|PM
+315|Morning|朝|早晨|Mañana|Matin|Morgen|Manhã|Утро
+316|Daytime|昼|白天|Día|Journée|Tag|Dia|День
+317|Night|夜|夜晚|Noche|Nuit|Nacht|Noite|Ночь
+319|Today|今日|今天|Hoy|Aujourd'hui|Heute|Hoje|Сегодня
+320|Explore|さがす|探索|Explorar|Explorer|Entdecken|Explorar|Обзор
+321|Courses|コース|课程|Cursos|Parcours|Kurse|Cursos|Курсы
+322|Journal|日記|日记|Diario|Journal|Tagebuch|Diário|Дневник
+323|Me|マイ|我|Yo|Moi|Ich|Eu|Я
+324|Main menu|メインメニュー|主菜单|Menú principal|Menu principal|Hauptmenü|Menu principal|Главное меню
+325|Dalsum|Dalsum|Dalsum|Dalsum|Dalsum|Dalsum|Dalsum|Dalsum
+326|Free meditation|フリー瞑想|自由冥想|Meditación libre|Méditation libre|Freie Meditation|Meditação livre|Свободная медитация
+327|No time limit|時間制限なし|不限时|Sin límite de tiempo|Sans limite de temps|Ohne Zeitlimit|Sem limite de tempo|Без ограничения времени
+328|My own breathing|自分の呼吸|我的呼吸|Mi respiración|Ma respiration|Mein Atemrhythmus|Minha respiração|Моё дыхание
+330|Breathing|呼吸|呼吸|Respiración|Respiration|Atmung|Respiração|Дыхание
+331|My mix|マイミックス|我的混音|Mi mezcla|Mon mixage|Mein Mix|Minha mistura|Мой микс
+332|{} kinds|{}種類|{}种|{} tipos|{} types|{} Arten|{} tipos|Видов: {}
+333|Background sound|背景音|背景音|Sonido de fondo|Son d'ambiance|Hintergrundklang|Som de fundo|Фоновый звук
+334|Morning meditation|朝の瞑想|晨间冥想|Meditación matutina|Méditation du matin|Morgenmeditation|Meditação matinal|Утренняя медитация
+336|Midday breather|昼のひと息|午间调息|Respiro de mediodía|Pause du midi|Durchatmen am Mittag|Respiro do meio-dia|Дневная передышка
+340|Back|戻る|返回|Atrás|Retour|Zurück|Voltar|Назад
+342|New|新着|新|Nuevo|Nouveau|Neu|Novo|Новое
+343|{}{} min|{}{}分|{}{}分钟|{}{} min|{}{} min|{}{} Min.|{}{} min|{}{} мин
+344|Story ·|ものがたり ·|故事 ·|Historia ·|Histoire ·|Geschichte ·|História ·|История ·
+345|None|なし|无|Ninguno|Aucun|Keine|Nenhum|Нет
+346|Previous month|前の月|上个月|Mes anterior|Mois précédent|Vorheriger Monat|Mês anterior|Предыдущий месяц
+347|{2}/{1}|{}年{}月|{}年{}月|{2}/{1}|{2}/{1}|{2}/{1}|{2}/{1}|{2}.{1}
+349|Next month|次の月|下个月|Mes siguiente|Mois suivant|Nächster Monat|Próximo mês|Следующий месяц
+350|Cancel|キャンセル|取消|Cancelar|Annuler|Abbrechen|Cancelar|Отмена
+351|OK|OK|确定|Aceptar|OK|OK|OK|ОК
+360|All|すべて|全部|Todo|Tout|Alle|Tudo|Все
+361|Favorites|お気に入り|收藏|Favoritos|Favoris|Favoriten|Favoritos|Избранное
+362|New|新着|新上线|Novedades|Nouveautés|Neu|Novidades|Новое
+363|Up to {} min|{}分以内|{}分钟以内|Hasta {} min|Jusqu'à {} min|Bis {} Min.|Até {} min|До {} мин
+364|Story|ものがたり|故事|Historia|Histoire|Geschichte|História|История
+366|Find a meditation|瞑想をさがす|查找冥想|Buscar meditación|Chercher une méditation|Meditation suchen|Buscar meditação|Найти медитацию
+367|Clear|消す|清除|Borrar|Effacer|Löschen|Limpar|Очистить
+369|No meditations found|該当する瞑想がありません|没有找到冥想|No hay meditaciones|Aucune méditation trouvée|Keine Meditation gefunden|Nenhuma meditação encontrada|Ничего не найдено
+372|Clear filters|条件をクリア|清除筛选|Quitar filtros|Effacer les filtres|Filter löschen|Limpar filtros|Сбросить фильтры
+373|All {}|すべて {}|全部 {}|Todo {}|Tout {}|Alle {}|Tudo {}|Все {}
+374|{} sessions|{}本|{}篇|{} sesiones|{} séances|{} Einheiten|{} sessões|Сессий: {}
+375|sessions|本|篇|sesiones|séances|Einheiten|sessões|сессий
+376|Bedtime story|おやすみ物語|睡前故事|Cuento para dormir|Histoire du soir|Gutenachtgeschichte|História para dormir|История на ночь
+377|Remove from favorites|お気に入りから外す|取消收藏|Quitar de favoritos|Retirer des favoris|Aus Favoriten entfernen|Remover dos favoritos|Убрать из избранного
+378|Add to favorites|お気に入りに追加|加入收藏|Añadir a favoritos|Ajouter aux favoris|Zu Favoriten hinzufügen|Adicionar aos favoritos|В избранное
+379|Length|長さ|时长|Duración|Durée|Länge|Duração|Длительность
+380|Start|はじめる|开始|Empezar|Commencer|Starten|Começar|Начать
+382|Good morning|おはようございます|早上好|Buenos días|Bonjour|Guten Morgen|Bom dia|Доброе утро
+384|You did well today|今日もおつかれさま|今天辛苦了|Hoy también te esforzaste|Belle journée accomplie|Gut gemacht heute|Você se esforçou hoje|Вы сегодня молодец
+387|Reminder settings|通知設定|提醒设置|Ajustes de avisos|Réglages des rappels|Erinnerungen einstellen|Ajustes de lembretes|Настройка напоминаний
+388|Settings|設定|设置|Ajustes|Réglages|Einstellungen|Ajustes|Настройки
+389|{},|{}さん、|{}，|{},|{},|{},|{},|{},
+390|Today's moon: {}|今日の月: {}|今日月相：{}|Luna de hoy: {}|Lune du jour : {}|Mond heute: {}|Lua de hoje: {}|Луна сегодня: {}
+391|View scene: {}|{} の風景を見る|欣赏风景：{}|Ver paisaje: {}|Voir le paysage : {}|Szene ansehen: {}|Ver paisagem: {}|Смотреть пейзаж: {}
+392|Scenery|風景|风景|Paisajes|Paysages|Szenen|Paisagens|Пейзажи
+393|Today's {}|今日の{}|今日{}|{} de hoy|{} du jour|{} heute|{} de hoje|{} на сегодня
+394|Today's|今日の|今日|De hoy|Du jour|Heute:|De hoje|Сегодня:
+395|{} min{}|{}分{}|{}分钟{}|{} min{}|{} min{}|{} Min.{}|{} min{}|{} мин{}
+396|min|分|分钟|min|min|Min.|min|мин
+397|Done|完了|完成|Hecho|Terminé|Fertig|Concluído|Готово
+398|Morning, day, night|朝・昼・夜|早、午、晚|Mañana, día, noche|Matin, journée, nuit|Morgen, Tag, Nacht|Manhã, dia, noite|Утро, день, ночь
+399|/ goal|/ 目標|/ 目标|/ meta|/ objectif|/ Ziel|/ meta|/ цель
+401|Day {} in a row|連続{}日目|连续第{}天|{} días seguidos|{} jours de suite|{} Tage in Folge|{} dias seguidos|{}-й день подряд
+406|Sounds|サウンド|声音|Sonidos|Sons|Klänge|Sons|Звуки
+407|Continue|つづける|继续|Continuar|Continuer|Fortsetzen|Continuar|Продолжить
+408|Day {}|{}日目|第{}天|Día {}|Jour {}|Tag {}|Dia {}|День {}
+409|day ·|日目 ·|天 ·|día ·|jour ·|Tag ·|dia ·|день ·
+410|Recent meditations|最近の瞑想|最近的冥想|Meditaciones recientes|Méditations récentes|Zuletzt meditiert|Meditações recentes|Недавние медитации
+411|History|記録|记录|Historial|Historique|Verlauf|Histórico|История
+412|By theme|テーマ別|按主题|Por tema|Par thème|Nach Thema|Por tema|По темам
+413|See all|すべて見る|查看全部|Ver todo|Tout voir|Alle ansehen|Ver tudo|Смотреть все
+414|{} — Dalsum|{} — Dalsum|{} — Dalsum|{} — Dalsum|{} — Dalsum|{} — Dalsum|{} — Dalsum|{} — Dalsum
+415|Sentence copied|文をコピーしました|已复制句子|Frase copiada|Phrase copiée|Satz kopiert|Frase copiada|Фраза скопирована
+416|Share|シェア|分享|Compartir|Partager|Teilen|Compartilhar|Поделиться
+417|Today's little tip|今日の小さなコツ|今日小贴士|Pequeño consejo de hoy|Petit conseil du jour|Kleiner Tipp des Tages|Pequena dica de hoje|Маленький совет дня
+418|List|リスト|列表|Lista|Liste|Liste|Lista|Список
+419|Calendar|カレンダー|日历|Calendario|Calendrier|Kalender|Calendário|Календарь
+420|Trends|ながれ|趋势|Tendencia|Tendances|Verlauf|Tendência|Динамика
+421|Mood only|気分だけ記録した日|只记录了心情|Solo el ánimo|Humeur seule|Nur Stimmung|Só o humor|Только настроение
+422|No entries found|該当する日記がありません|没有找到日记|No hay entradas|Aucune entrée trouvée|Keine Einträge gefunden|Nenhuma entrada encontrada|Записей не найдено
+426|Write your first entry|はじめての日記を書く|写第一篇日记|Escribe tu primera entrada|Écrire ma première entrée|Ersten Eintrag schreiben|Escrever a primeira entrada|Написать первую запись
+427|{2}{3}/{1}|{}年{}{}月|{}年{}{}月|{2}{3}/{1}|{2}{3}/{1}|{2}{3}/{1}|{2}{3}/{1}|{2}{3}.{1}
+428|{}{}|{}日{}|{}日{}|{}{}|{}{}|{}.{}|{}{}|{}{}
+429|, {} entries|、日記{}件|，日记{}篇|, {} entradas|, {} entrées|, {} Einträge|, {} entradas|, записей: {}
+431|Write for this date|この日付で書く|以此日期书写|Escribir en esta fecha|Écrire à cette date|Für dieses Datum schreiben|Escrever nesta data|Написать за эту дату
+434|Mood over the last {} days|過去{}日間の気分|过去{}天的心情|Ánimo de los últimos {} días|Humeur des {} derniers jours|Stimmung der letzten {} Tage|Humor dos últimos {} dias|Настроение за {} дн.
+436|{} days ago|{}日前|{}天前|Hace {} días|Il y a {} jours|Vor {} Tagen|Há {} dias|{} дн. назад
+437|{} days logged|記録した日 {}日|记录了{}天|{} días registrados|{} jours notés|{} Tage erfasst|{} dias registrados|Дней с записями: {}
+439|Days logged|記録した日|记录天数|Días registrados|Jours notés|Erfasste Tage|Dias registrados|Дней с записями
+440|Average: “|平均「|平均“|Promedio: “|Moyenne : «|Durchschnitt: „|Média: “|В среднем: «
+441|”|」に近いです|”左右|”|»|“|”|»
+442|Most logged feelings|よく記録した感情|常记录的情绪|Emociones más frecuentes|Émotions fréquentes|Häufige Gefühle|Emoções frequentes|Частые чувства
+443|New entry|新しい日記を書く|写新日记|Nueva entrada|Nouvelle entrée|Neuer Eintrag|Nova entrada|Новая запись
+444|Today's question|今日の質問|今日提问|Pregunta de hoy|Question du jour|Frage des Tages|Pergunta de hoje|Вопрос дня
+445|Write with this question|この質問で書く|用这个问题写|Escribir con esta pregunta|Écrire sur cette question|Mit dieser Frage schreiben|Escrever com esta pergunta|Ответить на вопрос
+446|Search journal|日記をさがす|搜索日记|Buscar en el diario|Chercher dans le journal|Im Tagebuch suchen|Buscar no diário|Поиск по дневнику
+449|Leave|出る|离开|Salir|Quitter|Verlassen|Sair|Выйти
+451|Entry saved|日記を保存しました|日记已保存|Entrada guardada|Entrée enregistrée|Eintrag gespeichert|Entrada salva|Запись сохранена
+452|Grateful for - {}|ありがたいこと - {}|感恩的事 - {}|Agradezco - {}|Gratitude - {}|Dankbar für - {}|Gratidão - {}|Благодарю за - {}
+453|Dalsum journal|Dalsum 日記|Dalsum 日记|Diario Dalsum|Journal Dalsum|Dalsum-Tagebuch|Diário Dalsum|Дневник Dalsum
+454|Text copied|文章をコピーしました|已复制文字|Texto copiado|Texte copié|Text kopiert|Texto copiado|Текст скопирован
+455|Edit entry|日記を編集|编辑日记|Editar entrada|Modifier l'entrée|Eintrag bearbeiten|Editar entrada|Изменить запись
+456|New entry|新しい日記|新日记|Nueva entrada|Nouvelle entrée|Neuer Eintrag|Nova entrada|Новая запись
+459|Entry deleted|日記を削除しました|日记已删除|Entrada eliminada|Entrée supprimée|Eintrag gelöscht|Entrada apagada|Запись удалена
+460|When|いつ|时间|Cuándo|Quand|Wann|Quando|Когда
+461|” — your reply|」に続けて書く文|”之后写下的话|” — tu respuesta|» — votre réponse|“ — deine Antwort|” — sua resposta|» — ваш ответ
+462|Mood|気分|心情|Ánimo|Humeur|Stimmung|Humor|Настроение
+463|Feelings close to you now|今の気持ちに近いもの|此刻贴近的情绪|Emociones cercanas ahora|Émotions proches en ce moment|Gefühle, die jetzt nah sind|Emoções próximas agora|Чувства, близкие сейчас
+464|What came up today|今日浮かんだこと|今天想到的事|Lo que surgió hoy|Ce qui est venu aujourd'hui|Was heute aufkam|O que surgiu hoje|Что пришло сегодня
+466|Entry text|日記の内容|日记内容|Texto de la entrada|Texte de l'entrée|Text des Eintrags|Texto da entrada|Текст записи
+467|Pick and note|選んで書く|选择并记录|Elige y anota|Choisir et noter|Auswählen und notieren|Escolha e anote|Выбрать и записать
+468|A cup of warm water|温かい白湯を一杯|一杯温水|Un vaso de agua tibia|Un verre d'eau chaude|Ein Glas warmes Wasser|Um copo de água morna|Стакан тёплой воды
+469|A greeting I offered first|自分からかけた挨拶|主动送出的问候|Un saludo que di primero|Un bonjour offert en premier|Ein Gruß, den ich zuerst gab|Um cumprimento que dei primeiro|Приветствие, сказанное первым
+470|A day that passed safely|無事に過ぎた一日|平安度过的一天|Un día que pasó en paz|Une journée passée sans encombre|Ein Tag, der gut vorüberging|Um dia que passou em paz|День, прошедший благополучно
+471|Grateful for {}{}|ありがたいこと {}{}|感恩的事 {}{}|Agradezco {}{}|Gratitude {}{}|Dankbar für {}{}|Gratidão {}{}|Благодарность {}{}
+472|Save|保存する|保存|Guardar|Enregistrer|Speichern|Salvar|Сохранить
+473|Guided meditation|ガイド瞑想|引导冥想|Meditación guiada|Méditation guidée|Geführte Meditation|Meditação guiada|Медитация с голосом
+474|Choose a name|名前を決めてください|请取个名字|Elige un nombre|Choisissez un nom|Wähle einen Namen|Escolha um nome|Задайте имя
+475|The name you'd like to be called|呼ばれたい名前|希望被称呼的名字|El nombre que prefieres|Le nom que vous préférez|Wie du genannt werden möchtest|Como prefere ser chamado|Как к вам обращаться
+476|Name|名前|名字|Nombre|Nom|Name|Nome|Имя
+477|Save|保存|保存|Guardar|Enregistrer|Speichern|Salvar|Сохранить
+479|With Dalsum for|Dalsumと過ごして|与 Dalsum 相伴|Con Dalsum desde hace|Avec Dalsum depuis|Mit Dalsum seit|Com Dalsum há|С Dalsum уже
+480|Total time|合計時間|累计时间|Tiempo total|Temps total|Gesamtzeit|Tempo total|Общее время
+481|times|回|次|veces|fois|Mal|vezes|раз
+482|Sessions done|完了した回数|完成次数|Sesiones hechas|Séances terminées|Abgeschlossen|Sessões feitas|Завершено
+483|Current streak|現在の連続|当前连续|Racha actual|Série en cours|Aktuelle Serie|Sequência atual|Текущая серия
+484|Longest streak|最長記録|最长连续|Racha más larga|Plus longue série|Längste Serie|Maior sequência|Самая длинная серия
+485|Past {} days|この{}日間|近{}天|Últimos {} días|{} derniers jours|Letzte {} Tage|Últimos {} dias|Последние {} дн.
+487|{} {} min|{} {}分|{} {}分钟|{} {} min|{} {} min|{} {} Min.|{} {} min|{} {} мин
+488|Goal {} min|目標 {}分|目标{}分钟|Meta {} min|Objectif {} min|Ziel {} Min.|Meta {} min|Цель {} мин
+489|Goal|目標|目标|Meta|Objectif|Ziel|Meta|Цель
+490|Month in review|ひと月をふり返る|回顾这个月|Resumen del mes|Bilan du mois|Monatsrückblick|Resumo do mês|Итоги месяца
+491|{} days · {} min|{}日 · {}分|{}天 · {}分钟|{} días · {} min|{} jours · {} min|{} Tage · {} Min.|{} dias · {} min|{} дн. · {} мин
+493|{} days this month|今月 {}日|本月{}天|{} días este mes|{} jours ce mois-ci|{} Tage diesen Monat|{} dias este mês|{} дн. в этом месяце
+494|This month|今月|本月|Este mes|Ce mois-ci|Diesen Monat|Este mês|В этом месяце
+495|When you usually practice|よく行う時間帯|通常在什么时候|Cuándo sueles practicar|Vos moments habituels|Wann du meist übst|Quando costuma praticar|Когда вы обычно практикуете
+496|Badges|バッジ|徽章|Insignias|Badges|Abzeichen|Medalhas|Значки
+497|{} / {}|{} / {}個|{} / {}个|{} / {}|{} / {}|{} / {}|{} / {}|{} / {}
+498|{} times|{}回|{}次|{} veces|{} fois|{}-mal|{} vezes|{} раз
+499|Reminders|通知|提醒|Avisos|Rappels|Erinnerungen|Lembretes|Напоминания
+500|Off|オフ|关闭|Desactivado|Désactivé|Aus|Desativado|Выкл.
+502|About Dalsum|Dalsumについて|关于 Dalsum|Acerca de Dalsum|À propos de Dalsum|Über Dalsum|Sobre o Dalsum|О Dalsum
+504|{}/{}|{}月{}日|{}月{}日|{2}/{1}|{2}/{1}|{2}.{1}.|{2}/{1}|{2}.{1}
+506|No sessions yet|まだ記録がありません|还没有记录|Aún no hay registros|Aucune séance pour l'instant|Noch keine Einträge|Ainda sem registros|Пока нет записей
+508|See today's meditation|今日の瞑想を見る|查看今天的冥想|Ver la meditación de hoy|Voir la méditation du jour|Heutige Meditation ansehen|Ver a meditação de hoje|Медитация на сегодня
+509|Ended early|途中で終了|中途结束|Terminada antes|Arrêtée avant la fin|Vorzeitig beendet|Encerrada antes|Завершено досрочно
+510|More|もっと見る|更多|Más|Plus|Mehr|Mais|Ещё
+511|Sea of Showers|雨の海|雨海|Mar de las Lluvias|Mer des Pluies|Regenmeer|Mar das Chuvas|Море Дождей
+512|Sea of Serenity|晴れの海|澄海|Mar de la Serenidad|Mer de la Sérénité|Meer der Heiterkeit|Mar da Serenidade|Море Ясности
+513|Sea of Tranquility|静かの海|静海|Mar de la Tranquilidad|Mer de la Tranquillité|Meer der Ruhe|Mar da Tranquilidade|Море Спокойствия
+514|Sea of Crises|危機の海|危海|Mar de las Crisis|Mer des Crises|Meer der Gefahren|Mar das Crises|Море Кризисов
+515|Sea of Fertility|豊かの海|丰富海|Mar de la Fecundidad|Mer de la Fécondité|Meer der Fruchtbarkeit|Mar da Fecundidade|Море Изобилия
+516|Sea of Clouds|雲の海|云海|Mar de las Nubes|Mer des Nuées|Wolkenmeer|Mar das Nuvens|Море Облаков
+517|Ocean of Storms|嵐の大洋|风暴洋|Océano de las Tormentas|Océan des Tempêtes|Ozean der Stürme|Oceano das Tormentas|Океан Бурь
+518|Tycho crater|ティコ・クレーター|第谷环形山|Cráter Tycho|Cratère Tycho|Krater Tycho|Cratera Tycho|Кратер Тихо
+521|Moon|月|月亮|Luna|Lune|Mond|Lua|Луна
+522|Lunar seas|月の海|月海|Mares lunares|Mers lunaires|Mondmeere|Mares lunares|Лунные моря
+524|Illumination {}%|明るさ {}%|亮度 {}%|Iluminación {}%|Illumination {} %|Beleuchtung {} %|Iluminação {}%|Освещённость {}%
+525|Moon age {} days|月齢 {}日|月龄{}天|Edad lunar {} días|Âge de la lune {} j|Mondalter {} Tage|Idade da lua {} dias|Возраст Луны {} дн.
+527|{} · {} PM|{} 夜{}時|{} 晚上{}点|{} · {} de la noche|{} · {} h du soir|{} · {} Uhr abends|{} · {} da noite|{} · {} ч вечера
+528|Now|今|现在|Ahora|Maintenant|Jetzt|Agora|Сейчас
+529|Show sea names|海の名前を表示|显示月海名称|Ver nombres de los mares|Afficher le nom des mers|Meeresnamen anzeigen|Ver nomes dos mares|Показать названия морей
+530|Back to now|今に戻る|回到现在|Volver a ahora|Revenir à maintenant|Zurück zu jetzt|Voltar para agora|К текущему моменту
+531|Upcoming moons|これからの月|即将到来的月相|Próximas lunas|Prochaines lunes|Kommende Mondphasen|Próximas luas|Ближайшие фазы
+532|Tomorrow|明日|明天|Mañana|Demain|Morgen|Amanhã|Завтра
+533|In {} days|{}日後|{}天后|En {} días|Dans {} jours|In {} Tagen|Em {} dias|Через {} дн.
+534|Moon calendar|月のカレンダー|月相日历|Calendario lunar|Calendrier lunaire|Mondkalender|Calendário lunar|Лунный календарь
+536|Welcome. This is Dalsum. Find a comfortable place, and let's begin with a single breath.|ようこそ。Dalsumです。楽な場所で、ひと呼吸から始めましょう。|欢迎。这里是 Dalsum。找个舒适的地方，从一次呼吸开始吧。|Te damos la bienvenida. Esto es Dalsum. Busca un lugar cómodo y empecemos con una sola respiración.|Bienvenue. Voici Dalsum. Installez-vous confortablement, et commençons par une seule respiration.|Willkommen. Das ist Dalsum. Such dir einen bequemen Platz, und wir beginnen mit einem einzigen Atemzug.|Boas-vindas. Este é o Dalsum. Encontre um lugar confortável e vamos começar com uma única respiração.|Добро пожаловать. Это Dalsum. Устройтесь поудобнее, и начнём с одного вдоха.
+537|Three times a day, a moment to breathe|一日三回、呼吸を整える時間|一天三次，调整呼吸的时刻|Tres veces al día, un momento para respirar|Trois fois par jour, un temps pour respirer|Dreimal am Tag ein Moment zum Atmen|Três vezes ao dia, um momento para respirar|Три раза в день — время для дыхания
+538|Short guided meditations and breathing for morning, day and night, bedtime stories, and background sounds you mix yourself. Everything runs only on this device, and your records stay here too.|朝・昼・夜に合わせた短いガイド瞑想と呼吸、おやすみ物語、自分で重ねる背景音を収めました。すべてこの端末の中だけで動き、記録もここにだけ残ります。|这里有配合早、午、晚的简短引导冥想与呼吸、睡前故事，以及可自行混合的背景音。一切只在这台设备上运行，记录也只留在这里。|Meditaciones guiadas breves y respiración para la mañana, el día y la noche, cuentos para dormir y sonidos de fondo que mezclas tú. Todo funciona solo en este dispositivo, y tus registros también se quedan aquí.|De courtes méditations guidées et des respirations pour le matin, la journée et la nuit, des histoires du soir et des sons d'ambiance à mixer vous-même. Tout fonctionne uniquement sur cet appareil, et vos données y restent aussi.|Kurze geführte Meditationen und Atemübungen für Morgen, Tag und Nacht, Gutenachtgeschichten und Hintergrundklänge zum Selbstmischen. Alles läuft nur auf diesem Gerät, und auch deine Aufzeichnungen bleiben hier.|Meditações guiadas curtas e respiração para manhã, dia e noite, histórias para dormir e sons de fundo que você mesmo mistura. Tudo funciona apenas neste aparelho, e seus registros também ficam aqui.|Короткие медитации с голосом и дыхание для утра, дня и ночи, истории на ночь и фоновые звуки, которые вы смешиваете сами. Всё работает только на этом устройстве, и записи остаются здесь же.
+539|What should we call you?|何とお呼びしましょうか？|该怎么称呼你？|¿Cómo te llamamos?|Comment vous appeler ?|Wie dürfen wir dich nennen?|Como devemos chamar você?|Как к вам обращаться?
+540|Name or nickname (you can leave it blank)|名前やニックネーム（空欄でも大丈夫）|名字或昵称（可以留空）|Nombre o apodo (puedes dejarlo vacío)|Nom ou surnom (facultatif)|Name oder Spitzname (kann leer bleiben)|Nome ou apelido (pode deixar em branco)|Имя или прозвище (можно не заполнять)
+541|How long would you like to stay each day?|一日にどのくらい過ごしますか？|每天想停留多久？|¿Cuánto tiempo quieres dedicar al día?|Combien de temps par jour ?|Wie lange möchtest du täglich verweilen?|Quanto tempo por dia você quer dedicar?|Сколько времени в день вы хотите уделять?
+542|You can change this in Settings anytime.|あとで設定からいつでも変えられます。|之后可以随时在设置中更改。|Puedes cambiarlo en Ajustes cuando quieras.|Modifiable à tout moment dans les réglages.|Du kannst das jederzeit in den Einstellungen ändern.|Você pode mudar isso nos Ajustes quando quiser.|Это можно изменить в настройках в любой момент.
+543|Next|次へ|下一步|Siguiente|Suivant|Weiter|Avançar|Далее
+544|Shall we try the voice?|声を聞いてみましょうか？|试听一下声音吧？|¿Probamos la voz?|On essaie la voix ?|Wollen wir die Stimme testen?|Vamos testar a voz?|Проверим голос?
+545|The guidance is read aloud by a voice built into your device. Check first that you can hear it.|ガイドは端末に入っている音声が読み上げます。まず音が出るか確かめてください。|引导由设备自带的语音朗读。请先确认能听到声音。|La guía la lee en voz alta una voz integrada en tu dispositivo. Comprueba primero que se oye.|Le guidage est lu par une voix intégrée à votre appareil. Vérifiez d'abord que vous l'entendez.|Die Anleitung wird von einer Stimme deines Geräts vorgelesen. Prüfe zuerst, ob du sie hörst.|A orientação é lida por uma voz do seu aparelho. Verifique primeiro se consegue ouvi-la.|Текст читает голос, встроенный в устройство. Сначала проверьте, что его слышно.
+546|Listen|聞いてみる|试听|Escuchar|Écouter|Anhören|Ouvir|Прослушать
+547|If you heard it well, you're all set. You can change the speed and voice in Settings.|よく聞こえたら準備完了です。速さと声は設定で変えられます。|如果听得清楚，就准备好了。语速和声音可以在设置中更改。|Si se oyó bien, ya está todo listo. Puedes cambiar la velocidad y la voz en Ajustes.|Si vous l'avez bien entendue, tout est prêt. Vitesse et voix se règlent dans les réglages.|Wenn du sie gut gehört hast, ist alles bereit. Tempo und Stimme änderst du in den Einstellungen.|Se ouviu bem, está tudo pronto. Você pode mudar a velocidade e a voz nos Ajustes.|Если всё хорошо слышно, можно начинать. Скорость и голос меняются в настройках.
+548|No voice was found on this device. You can still follow along with captions, bells and background sound; download a voice in your device settings to hear the guidance.|この端末で音声が見つかりませんでした。字幕と鐘の音、背景音で進められます。端末の設定で音声をダウンロードすると声が出ます。|在这台设备上没有找到语音。仍可借助字幕、钟声和背景音进行；在设备设置中下载语音后即可听到引导。|No se encontró ninguna voz en este dispositivo. Aun así puedes seguir con subtítulos, campanas y sonido de fondo; descarga una voz en los ajustes del dispositivo para oír la guía.|Aucune voix trouvée sur cet appareil. Vous pouvez tout de même suivre avec les sous-titres, les cloches et le son d'ambiance ; téléchargez une voix dans les réglages de l'appareil pour entendre le guidage.|Auf diesem Gerät wurde keine Stimme gefunden. Du kannst trotzdem mit Untertiteln, Glocken und Hintergrundklang folgen; lade in den Geräteeinstellungen eine Stimme, um die Anleitung zu hören.|Nenhuma voz foi encontrada neste aparelho. Ainda assim você pode acompanhar com legendas, sinos e som de fundo; baixe uma voz nos ajustes do aparelho para ouvir a orientação.|На этом устройстве не найден голос. Можно продолжать с субтитрами, колоколом и фоновым звуком; загрузите голос в настройках устройства, чтобы слышать текст.
+549|Start Dalsum|Dalsumを始める|开始使用 Dalsum|Empezar con Dalsum|Commencer avec Dalsum|Dalsum starten|Começar com o Dalsum|Начать с Dalsum
+551|Background volume|背景音の音量|背景音音量|Volumen del fondo|Volume de l'ambiance|Hintergrundlautstärke|Volume do fundo|Громкость фона
+552|Voice|声|声音|Voz|Voix|Stimme|Voz|Голос
+554|Voice volume|声の音量|语音音量|Volumen de la voz|Volume de la voix|Stimmlautstärke|Volume da voz|Громкость голоса
+555|Have a restful night|おだやかな夜を|祝你晚安|Que tengas una noche tranquila|Belle nuit paisible|Hab eine ruhige Nacht|Tenha uma noite tranquila|Спокойной ночи
+556|You stayed well|よく過ごせました|你做得很好|Buen momento de pausa|Vous avez bien pris ce temps|Gut verweilt|Você ficou bem presente|Вы хорошо побыли здесь
+557|{} complete|{}を終えました|已完成{}|{} completado|{} terminé|{} abgeschlossen|{} concluído|{} — завершено
+558|: complete|を終えました|已完成|: completado|: terminé|: abgeschlossen|: concluído|: завершено
+560|Background sound:|背景音は|背景音|Sonido de fondo:|Ambiance :|Hintergrundklang:|Som de fundo:|Фоновый звук:
+562|New badge ·|新しいバッジ ·|新徽章 ·|Nueva insignia ·|Nouveau badge ·|Neues Abzeichen ·|Nova medalha ·|Новый значок ·
+563|Write a journal entry|日記を書く|写日记|Escribir en el diario|Écrire dans le journal|Tagebuch schreiben|Escrever no diário|Написать в дневник
+564|Close|閉じる|关闭|Cerrar|Fermer|Schließen|Fechar|Закрыть
+566|Minimize|小さくする|最小化|Minimizar|Réduire|Minimieren|Minimizar|Свернуть
+567|left|残り|剩余|restante|restant|übrig|restante|осталось
+568|elapsed|経過|已过|transcurrido|écoulé|vergangen|decorrido|прошло
+569|Ready|準備|准备|Listo|Prêt|Bereit|Pronto|Готово
+573|{} / {} lines|{} / {} 文|{} / {} 句|{} / {} frases|{} / {} phrases|{} / {} Sätze|{} / {} frases|{} / {} фраз
+574|about {}|約 {}|约 {}|aprox. {}|env. {}|ca. {}|aprox. {}|около {}
+575|lines|文|句|frases|phrases|Sätze|frases|фраз
+576|about|約|约|aprox.|env.|ca.|aprox.|около
+578|. breath|回目の呼吸|次呼吸|.ª respiración|e respiration|. Atemzug|.ª respiração|-й вдох
+579|Previous line|前の文|上一句|Frase anterior|Phrase précédente|Vorheriger Satz|Frase anterior|Предыдущая фраза
+580|Pause|一時停止|暂停|Pausa|Pause|Pause|Pausa|Пауза
+581|Resume|再開|继续|Reanudar|Reprendre|Fortsetzen|Retomar|Продолжить
+582|Next line|次の文|下一句|Frase siguiente|Phrase suivante|Nächster Satz|Próxima frase|Следующая фраза
+583|Captions|字幕|字幕|Subtítulos|Sous-titres|Untertitel|Legendas|Субтитры
+584|End|終了|结束|Terminar|Terminer|Beenden|Encerrar|Завершить
+586|Background sound playing|背景音を再生中|正在播放背景音|Sonido de fondo en reproducción|Ambiance en cours|Hintergrundklang läuft|Som de fundo tocando|Фоновый звук играет
+587|Playing|再生中|播放中|Reproduciendo|En lecture|Läuft|Tocando|Воспроизведение
+588|Open {}|{}を開く|打开{}|Abrir {}|Ouvrir {}|{} öffnen|Abrir {}|Открыть {}
+589|Turn off|オフにする|关闭|Apagar|Éteindre|Ausschalten|Desligar|Выключить
+590|{}-day habit|{}日間の習慣づくり|{}天习惯养成|Hábito de {} días|Habitude en {} jours|{}-Tage-Gewohnheit|Hábito de {} dias|Привычка за {} дн.
+591|-day habit|日間の習慣づくり|天习惯养成|d: crear hábito|j : créer l'habitude|-Tage-Gewohnheit|d: criar hábito|-дн. привычка
+593|Once a day,|一日一回、|每天一次，|Una vez al día,|Une fois par jour,|Einmal täglich,|Uma vez por dia,|Раз в день,
+594|-day run|日間|天|d seguidos|j de suite|-tägig|d seguidos|-дн. подряд
+597|Start today|今日から始める|从今天开始|Empezar hoy|Commencer aujourd'hui|Heute beginnen|Começar hoje|Начать сегодня
+598|You filled every day|すべての日を達成しました|每一天都完成了|Completaste todos los días|Tous les jours sont complétés|Alle Tage geschafft|Você completou todos os dias|Все дни пройдены
+600|Stamp for day {}|{}日目のスタンプ|第{}天的印章|Sello del día {}|Tampon du jour {}|Stempel für Tag {}|Carimbo do dia {}|Отметка за день {}
+601|{} days done|{}日完了|已完成{}天|{} días completados|{} jours terminés|{} Tage geschafft|{} dias concluídos|Пройдено дней: {}
+602|Start over?|新しく始めますか？|要重新开始吗？|¿Empezar de nuevo?|Recommencer ?|Neu beginnen?|Começar de novo?|Начать заново?
+603|Quit the challenge?|チャレンジをやめますか？|要放弃挑战吗？|¿Abandonar el reto?|Abandonner le défi ?|Challenge beenden?|Desistir do desafio?|Прекратить челлендж?
+605|Start over|新しく始める|重新开始|Empezar de nuevo|Recommencer|Neu beginnen|Começar de novo|Начать заново
+606|Quit|やめる|放弃|Abandonar|Abandonner|Aufhören|Desistir|Прекратить
+607|Start over|新しく始める|重新开始|Empezar de nuevo|Recommencer|Neu beginnen|Começar de novo|Начать заново
+609|Multi-day courses|数日間のコース|多日课程|Cursos de varios días|Parcours sur plusieurs jours|Mehrtägige Kurse|Cursos de vários dias|Многодневные курсы
+610|{} days|{}日|{}天|{} días|{} jours|{} Tage|{} dias|{} дн.
+611|{}Day {}|{}{}日目|{}第{}天|{}Día {}|{}Jour {}|{}Tag {}|{}Dia {}|{}День {}
+612|Restart from the beginning|最初からやり直す|从头再来|Volver a empezar|Reprendre au début|Von vorn beginnen|Recomeçar do início|Начать с начала
+615|Restart|再スタート|重新开始|Reiniciar|Redémarrer|Neu starten|Reiniciar|Перезапустить
+616|{}/{} days|{}/{}日|{}/{}天|{}/{} días|{}/{} jours|{}/{} Tage|{}/{} dias|{}/{} дн.
+620|Meditation backdrop|瞑想画面の風景|冥想画面风景|Paisaje de meditación|Paysage de méditation|Meditationshintergrund|Paisagem da meditação|Пейзаж экрана медитации
+622|Matched|おまかせ|自动搭配|A juego|Assorti|Passend|Combinando|По сюжету
+623|Moon only|月だけ|仅月亮|Solo la luna|Lune seule|Nur Mond|Só a lua|Только луна
+624|Scenery|風景をながめる|欣赏风景|Contemplar paisajes|Contempler les paysages|Landschaften|Contemplar paisagens|Пейзажи
+625|Mute|音をオフ|关闭声音|Silenciar|Couper le son|Ton aus|Silenciar|Выключить звук
+626|Sound on|音をオン|打开声音|Activar sonido|Activer le son|Ton an|Ativar som|Включить звук
+627|Off in {} min|{}分後にオフ|{}分钟后关闭|Se apaga en {} min|Arrêt dans {} min|Aus in {} Min.|Desliga em {} min|Выкл. через {} мин
+628|Sleep timer|おやすみタイマー|睡眠定时|Temporizador de sueño|Minuterie de sommeil|Schlaf-Timer|Timer de sono|Таймер сна
+629|Use as backdrop|瞑想の背景にする|设为冥想背景|Usar como fondo|Utiliser en fond|Als Hintergrund|Usar como fundo|Сделать фоном
+630|Choose scenery|風景を選ぶ|选择风景|Elegir paisaje|Choisir un paysage|Landschaft wählen|Escolher paisagem|Выбрать пейзаж
+634|Rich|豊かに|丰富|Completo|Riche|Reichhaltig|Completo|Насыщенно
+635|Light|軽めに|轻量|Ligero|Léger|Leicht|Leve|Легко
+636|By time of day|時間に合わせる|随时间|Según la hora|Selon l'heure|Nach Tageszeit|Conforme a hora|По времени суток
+637|Device setting|端末の設定|跟随设备|Ajuste del dispositivo|Réglage de l'appareil|Geräteeinstellung|Ajuste do aparelho|Как на устройстве
+638|Light|ライト|浅色|Claro|Clair|Hell|Claro|Светлая
+639|Dark|ダーク|深色|Oscuro|Sombre|Dunkel|Escuro|Тёмная
+640|Off right away|すぐオフ|立即关闭|Apagar al instante|Arrêt immédiat|Sofort aus|Desligar já|Сразу выкл.
+644|Guide voice|ガイド音声|引导语音|Voz de guía|Voix de guidage|Sprachführung|Voz de orientação|Голос гида
+648|Choose a voice|声を選ぶ|选择声音|Elegir voz|Choisir une voix|Stimme wählen|Escolher voz|Выбрать голос
+649|Device default voice|端末の標準音声|设备默认语音|Voz predeterminada del dispositivo|Voix par défaut de l'appareil|Standardstimme des Geräts|Voz padrão do aparelho|Голос устройства по умолчанию
+650|Speed|速さ|语速|Velocidad|Vitesse|Tempo|Velocidade|Скорость
+651|Slower|ゆっくり|慢|Más lento|Plus lent|Langsamer|Mais lento|Медленнее
+652|Faster|速く|快|Más rápido|Plus rapide|Schneller|Mais rápido|Быстрее
+653|Speaking speed|話す速さ|说话速度|Velocidad del habla|Débit de parole|Sprechtempo|Velocidade da fala|Скорость речи
+654|Pitch|高さ|音调|Tono|Hauteur|Tonhöhe|Tom|Высота
+655|Voice pitch|声の高さ|声音音调|Tono de voz|Hauteur de la voix|Stimmhöhe|Tom da voz|Высота голоса
+661|Open voice settings|音声設定を開く|打开语音设置|Abrir ajustes de voz|Ouvrir les réglages de voix|Spracheinstellungen öffnen|Abrir ajustes de voz|Открыть настройки голоса
+664|Restore|復元する|恢复|Restaurar|Restaurer|Wiederherstellen|Restaurar|Восстановить
+665|Backup loaded|バックアップを読み込みました|已载入备份|Copia cargada|Sauvegarde chargée|Backup geladen|Backup carregado|Резервная копия загружена
+667|My data|マイデータ|我的数据|Mis datos|Mes données|Meine Daten|Meus dados|Мои данные
+668|Create backup file|バックアップファイルを作成|创建备份文件|Crear copia de seguridad|Créer une sauvegarde|Backup-Datei erstellen|Criar arquivo de backup|Создать резервную копию
+671|Restore from backup|バックアップから復元|从备份恢复|Restaurar desde copia|Restaurer depuis une sauvegarde|Aus Backup wiederherstellen|Restaurar do backup|Восстановить из копии
+673|Erase all data|すべてのデータを消去|清除所有数据|Borrar todos los datos|Effacer toutes les données|Alle Daten löschen|Apagar todos os dados|Стереть все данные
+677|Erase all|すべて消去|全部清除|Borrar todo|Tout effacer|Alles löschen|Apagar tudo|Стереть всё
+680|Off|オフ|关|Apagado|Désactivé|Aus|Desligado|Выкл.
+681|Display|画面|显示|Pantalla|Affichage|Anzeige|Tela|Экран
+683|Motion effects|モーション効果|动态效果|Efectos de movimiento|Effets de mouvement|Bewegungseffekte|Efeitos de movimento|Эффекты движения
+685|Meditation|瞑想|冥想|Meditación|Méditation|Meditation|Meditação|Медитация
+686|Default length|基本の長さ|默认时长|Duración predeterminada|Durée par défaut|Standardlänge|Duração padrão|Длительность по умолчанию
+688|Bell|鐘の音|钟声|Campana|Cloche|Glocke|Sino|Колокол
+690|Bell at the start of guided sessions|ガイド瞑想の開始の鐘|引导冥想开始钟声|Campana al iniciar la meditación guiada|Cloche au début des méditations guidées|Glocke zu Beginn geführter Meditationen|Sino no início da meditação guiada|Колокол в начале медитации с голосом
+692|Start bell|開始の鐘|开始钟声|Campana de inicio|Cloche de début|Startglocke|Sino de início|Колокол начала
+694|Keep screen on|画面をつけたままにする|保持屏幕常亮|Mantener pantalla encendida|Garder l'écran allumé|Bildschirm anlassen|Manter a tela ligada|Не выключать экран
+696|Vibration|振動|振动|Vibración|Vibration|Vibration|Vibração|Вибрация
+698|Breath cue sound|呼吸のガイド音|呼吸提示音|Sonido guía de respiración|Son de guidage du souffle|Atem-Signalton|Som de guia da respiração|Звук-подсказка дыхания
+700|Default background sound|基本の背景音|默认背景音|Sonido de fondo predeterminado|Ambiance par défaut|Standard-Hintergrundklang|Som de fundo padrão|Фоновый звук по умолчанию
+704|Daily goal|一日の目標|每日目标|Meta diaria|Objectif quotidien|Tagesziel|Meta diária|Дневная цель
