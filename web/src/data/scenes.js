@@ -30,7 +30,7 @@ const MAP = {
   'm-wake': 'sunbeam', 'm-intent': 'dawn-sea', 'm-light': 'lake', 'b-anchor': 'ripple', 'b-count': 'moon-jar', 'b-long': 'island-dusk',
   'c-ground': 'rain-window', 'c-wave': 'dawn-sea', 'c-name': 'lake', 'h-weight': 'day-ridge', 'h-enough': 'snow-night', 'k-three': 'moon-jar', 'k-wish': 'stars',
   'w-reset': 'sand', 'w-eyes': 'day-ridge', 'w-before': 'sunbeam', 'y-scan': 'sand', 'y-shoulder': 'sunbeam', 's-down': 'moon-sea', 's-body': 'rain-window', 's-count': 'stars',
-  't-train': 'rain-window', 't-island': 'island-dusk', 't-forest': 'snow-night', 'v-dawnsea': 'dawn-sea', 'v-ridge': 'day-ridge', 'v-moonjar': 'moon-jar',
+  't-train': 'rain-window', 't-island': 'island-dusk', 't-forest': 'snow-night', 'v-dawnsea': 'dawn-sea', 'v-ridge': 'day-ridge', 'v-moonjar': 'moon-jar', 'x-yeonsu': 'day-ridge', yeonsu7: 'day-ridge',
 };
 export const sceneOf = (id) => (BY[MAP[id]] ? MAP[id] : SCENES[hashStr(String(id)) % SCENES.length].id);
 // 오늘 화면: 아침은 새벽 바다, 낮은 안개 능선, 밤은 달빛 바다(달이 거의 없는 날은 별 밤)
