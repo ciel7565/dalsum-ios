@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { Moon3D } from '../../fx/Moon3D.jsx';
 import { Chips } from '../common.jsx';
+import { LangButton } from '../LangPicker.jsx';
 import { actions, getState } from '../../store.js';
 import { P } from '../../platform.js';
 import { moonPhase } from '../../lib/util.js';
@@ -27,6 +28,7 @@ export function Onboarding() {
           <h1>달숨</h1>
           <p class="onb-lead">하루 세 번, 숨 고르는 시간</p>
           <p>아침·낮·밤에 맞춘 짧은 안내 명상과 호흡, 잠자리 이야기, 직접 섞는 배경음을 담았습니다. 모든 것은 이 기기 안에서만 움직이고, 기록도 여기에만 남습니다.</p>
+          <div class="onb-lang"><LangButton /></div>
           <button class="btn moon block" onClick={() => setStep(1)}>시작하기</button>
         </div>
       )}
