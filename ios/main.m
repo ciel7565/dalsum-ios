@@ -1031,9 +1031,9 @@ static NSString *DSMime(NSString *ext) {
 - (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)action decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     NSURL *url = action.request.URL;
     NSString *scheme = url.scheme.lowercaseString;
-    // 앱 안의 화면만 연다. 전화 걸기 링크는 전화 앱에 넘기고, 그 밖의 주소는 열지 않는다.
+    // 앱 안의 화면만 연다. 사람이 누른 전화 걸기 링크는 전화 앱에, 바깥 https 주소(결제 페이지 등)는 사파리에 넘긴다. 그 밖의 주소는 열지 않는다.
     if ([scheme isEqualToString:@"dalsum"] && [url.host isEqualToString:@"app"]) { decisionHandler(WKNavigationActionPolicyAllow); return; }
-    if ([scheme isEqualToString:@"tel"] && action.navigationType == WKNavigationTypeLinkActivated)
+    if (([scheme isEqualToString:@"tel"] || [scheme isEqualToString:@"https"]) && action.navigationType == WKNavigationTypeLinkActivated)
         [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
     decisionHandler(WKNavigationActionPolicyCancel);
 }
