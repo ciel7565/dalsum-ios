@@ -11,7 +11,7 @@ const DEFAULT = () => ({
   settings: {
     theme: 'time', voiceId: '', rate: 0.9, pitch: 1, voiceVol: 1, ambientVol: 0.55, defaultAmbient: '',
     bell: 'bowl', startBell: true, subtitles: true, keepAwake: true, haptics: true, breathTones: true,
-    lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0],
+    lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0], lang: '', plusCode: '',
   },
   reminders: [
     { id: 'morning', label: '아침 명상', body: '하루를 여는 숨 한 번, 어떠세요?', hour: 7, minute: 30, days: [1, 1, 1, 1, 1, 1, 1], enabled: false },
