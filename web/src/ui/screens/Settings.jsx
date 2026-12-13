@@ -2,6 +2,8 @@ import { useState, useEffect } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
 import { Page, Row, Toggle, Seg, Range, Chips, Section } from '../common.jsx';
 import { nav } from '../ui.js';
+import { LangSheet, langName } from '../LangPicker.jsx';
+import { openPlus, plusLabel } from '../../plus.js';
 import { useStore, actions } from '../../store.js';
 import { LENGTHS } from '../../data/catalog.js';
 import { SOUNDS } from '../../audio/sounds.js';
@@ -86,6 +88,7 @@ function DataSection() {
 export function SettingsPage() {
   const st = useStore();
   const s = st.settings;
+  const [langOpen, setLangOpen] = useState(false);
   const bells = [{ id: 'none', name: '끔' }].concat(BELL_LIST);
   const ring = (id) => { actions.set('bell', id); if (id !== 'none' && player.state.status === 'idle') engine.unlock().then(() => engine.bell(id, 0, 0.6)); };
   return (
@@ -96,6 +99,9 @@ export function SettingsPage() {
         <h4>움직임 효과</h4>
         <Seg options={MOTIONS} value={s.motion === 'calm' ? 'calm' : 'rich'} onChange={(v) => actions.set('motion', v)} small />
         <p class="hint">‘풍부하게’는 살아 움직이는 풍경과 입체로 그린 달, 화면 전환 움직임을 켭니다. ‘가볍게’는 그림을 멈춘 채로 보여 주어 배터리를 아낍니다.</p>
+        <div class="card list"><Row icon="gem" title="달숨 플러스" desc={plusLabel()} onClick={() => openPlus()} /></div>
+        <div class="card list"><Row icon="globe" title="언어" desc={<span translate="no">{langName()}</span>} onClick={() => setLangOpen(true)} /></div>
+        {langOpen && <LangSheet onClose={() => setLangOpen(false)} />}
         <div class="card list"><Row icon="scene" title="명상 화면 풍경" desc={s.playerScene === 'moon' ? '달만' : (SCENES.find((x) => x.id === s.playerScene) || { name: '어울리게' }).name} onClick={() => nav.sheet('sceneSet')} /></div>
       </Section>
       <VoiceSection st={st} />
