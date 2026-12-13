@@ -1,9 +1,11 @@
+import { plusLocked, openPlus } from './plus.js';
 // 재생 조종부: 안내 명상 / 자유 명상(타이머) / 호흡 / 배경음 가운데 하나를 진행하고 기록한다
 import { useState, useEffect } from 'preact/hooks';
 import { engine } from './audio/engine.js';
 import { soundById } from './audio/sounds.js';
 import { P } from './platform.js';
 import { getState, actions, stats } from './store.js';
+import { lang, ttsLang } from './i18n.js';
 import { flatten, speakMs, LENGTHS, BREATHS, catById } from './data/catalog.js';
 import { slotOf, syllables, pauseMarks, uid } from './lib/util.js';
 
@@ -92,18 +94,22 @@ function endPlan() {
   return { bell, vol: 0.55, tail: bell ? 3.8 : 0.7, keep, fade: keep ? 45 : 6 };
 }
 async function startGuided(session, opt = {}) {
+  if (plusLocked('sessions', session.id)) { openPlus('locked'); return; }   // 플러스 명상인데 아직 열지 않았으면 플러스 화면을 띄운다
   await halt(true);
   const my = ++token;
   const s = getState().settings;
   const len = LENGTHS.find((l) => l.id === (opt.lengthId || s.lengthId)) || LENGTHS[1];
-  const items = flatten(session.script, len.scale);
-  const cps = getState().ttsCal.cps;
+  // 이 명상이 지금 언어의 대본을 갖고 있으면 그 대본과 그 언어의 음성으로, 아니면 한국어로 읽는다
+  const local = session.scriptIn && lang() !== 'ko' ? session.scriptIn(lang()) : null;
+  const items = flatten(local || session.script, len.scale);
+  const rate = s.rate * (session.pace || 1), vlang = local ? ttsLang() : 'ko-KR';   // pace: 이 명상만 더 천천히 읽는 배율
+  const cps = local ? 5 : getState().ttsCal.cps;
   starts = []; let acc = 0;
-  for (const it of items) { starts.push(acc); acc += speakMs(it.t, cps, s.rate) + it.p; }
+  for (const it of items) { starts.push(acc); acc += speakMs(it.t, cps, rate) + it.p; }
   const amb = opt.amb !== undefined ? opt.amb : (session.amb || s.defaultAmbient || '');
   const cat = catById(session.cat);
   begin();
-  set(Object.assign(idle(), { mode: 'guided', status: 'playing', kind: session.kind === 'story' ? 'story' : 'guided', sid: session.id, title: session.title, sub: cat.name, hue: cat.hue, slot: slotOf(), sleep: session.cat === 'sleep', items, totalMs: acc, amb, course: opt.course || null, lengthId: len.id }));
+  set(Object.assign(idle(), { mode: 'guided', status: 'playing', kind: session.kind === 'story' ? 'story' : 'guided', sid: session.id, title: session.title, sub: cat.name, hue: cat.hue, slot: slotOf(), sleep: session.cat === 'sleep', items, rate, vlang, totalMs: acc, amb, course: opt.course || null, lengthId: len.id }));
   await engine.unlock();
   if (my !== token) return;
   start0 = clock();
@@ -126,13 +132,13 @@ async function speakFrom(i, lead) {
   i = Math.max(0, Math.min(st.items.length - 1, i));
   needSpeak = false;
   if (!lead) { itemWall = performance.now(); set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }
-  const r = await P.tts.play(st.items, { start: i, rate: s.rate, pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lead: lead || 0, end: NATIVE && plan ? engine.nativeEnd(plan) : null });
+  const r = await P.tts.play(st.items, { start: i, rate: st.rate || s.rate, lang: st.vlang || 'ko-KR', pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lead: lead || 0, end: NATIVE && plan ? engine.nativeEnd(plan) : null });
   if (my === token && r && r.voiced === false && !st.silent) set({ silent: true });
 }
 function calibrate(i, ms) {
   const it = st.items[i];
   if (!it) return;
-  const syl = syllables(it.t), speak = ms - pauseMarks(it.t) * 170 - 250, rate = getState().settings.rate;
+  const syl = syllables(it.t), speak = ms - pauseMarks(it.t) * 170 - 250, rate = st.rate || getState().settings.rate;
   if (syl < 8 || speak < 600 || speak > 40000) return;
   const cps = syl / (speak / 1000) / rate;
   if (cps > 2 && cps < 12) actions.calibrate(cps);
