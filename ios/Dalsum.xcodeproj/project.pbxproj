@@ -41,10 +41,10 @@
 		A1B2C3D4E5F60106A1B2C3D4 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		A1B2C3D4E5F60107A1B2C3D4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		A1B2C3D4E5F60300A1B2C3D4 /* AppIcon1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon1024.png; path = icons/AppIcon1024.png; sourceTree = SOURCE_ROOT; };
-		A1B2C3D4E5F60301A1B2C3D4 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon60x60@2x.png; path = icons/AppIcon60x60@2x.png; sourceTree = SOURCE_ROOT; };
-		A1B2C3D4E5F60302A1B2C3D4 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon60x60@3x.png; path = icons/AppIcon60x60@3x.png; sourceTree = SOURCE_ROOT; };
-		A1B2C3D4E5F60303A1B2C3D4 /* AppIcon76x76@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon76x76@2x~ipad.png; path = icons/AppIcon76x76@2x~ipad.png; sourceTree = SOURCE_ROOT; };
-		A1B2C3D4E5F60304A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = AppIcon83.5x83.5@2x~ipad.png; path = icons/AppIcon83.5x83.5@2x~ipad.png; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60301A1B2C3D4 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon60x60@2x.png"; path = "icons/AppIcon60x60@2x.png"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60302A1B2C3D4 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon60x60@3x.png"; path = "icons/AppIcon60x60@3x.png"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60303A1B2C3D4 /* AppIcon76x76@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon76x76@2x~ipad.png"; path = "icons/AppIcon76x76@2x~ipad.png"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F60304A1B2C3D4 /* AppIcon83.5x83.5@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "AppIcon83.5x83.5@2x~ipad.png"; path = "icons/AppIcon83.5x83.5@2x~ipad.png"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
