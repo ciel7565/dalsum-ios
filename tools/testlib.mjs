@@ -4,11 +4,13 @@ import { mkdirSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { serve } from './serve.mjs';
 
-export async function open({ dir = 'dist/www', query = '?mocktts=60', width = 390, height = 844, dark = false } = {}) {
+export async function open({ dir = 'dist/www', query = '?mocktts=60', width = 390, height = 844, dark = false, lang = 'ko-KR' } = {}) {
   mkdirSync('build/shots', { recursive: true }); // 화면 사진을 둘 곳
   const { srv, port } = await serve(dir);
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--lang=ko-KR', '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--force-color-profile=srgb'].concat(process.env.NOGL ? ['--disable-3d-apis'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']) });
   const page = await browser.newPage();
+  // 기기 언어 흉내: 앱은 처음 켤 때 기기 언어의 번역 꾸러미를 고른다. 기본은 한국어, 번역 시험에서는 lang 을 바꿔 준다.
+  await page.evaluateOnNewDocument((l) => { Object.defineProperty(navigator, 'languages', { get: () => [l, l.split('-')[0]] }); Object.defineProperty(navigator, 'language', { get: () => l }); }, lang);
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
   if (dark) await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
   const errors = [];
