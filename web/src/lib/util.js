@@ -84,10 +84,12 @@ export function moonPhase(d = new Date()) {
 // TTS 길이 추정용: 실제로 소리 나는 음절 수 근사
 export function syllables(text) {
   let n = 0;
-  for (let i = 0; i < text.length; i++) {
-    const c = text.charCodeAt(i);
-    if (c >= 0xac00 && c <= 0xd7a3) n += 1;
-    else if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) n += 0.6;
+  for (const ch of String(text || '')) {
+    const c = ch.codePointAt(0);
+    if (c >= 0xac00 && c <= 0xd7a3) n += 1;                 // 한글 음절
+    else if (c >= 0x3040 && c <= 0x30ff) n += 1;            // 가나(일본어)
+    else if (c >= 0x4e00 && c <= 0x9fff) n += 1;            // 한자
+    else if (/\p{L}/u.test(ch)) n += 0.6;                    // 라틴·키릴 등 다른 글자
   }
   return n;
 }
