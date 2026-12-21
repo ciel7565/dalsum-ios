@@ -815,3 +815,10 @@ html[data-motion="lite"] .st-pool .yf-pool{opacity:.5}
 html[data-motion="lite"] .yf-halo.now{opacity:.28}
 @media (prefers-reduced-motion:reduce){.yflow *,.yflow-name{animation:none!important;transition:none!important}}
 .tag.tag-plus{background:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* 1.5.0 · 실사 그레이딩: 렌더 풍경을 사진처럼 — 자연스러운 대비·채도, 비네트, 필름 그레인, 과한 글로우 제거 */
+.scn .photo img, .scn-c, .photo img { filter: contrast(1.06) saturate(.92) brightness(.99); }
+.scn::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(115% 90% at 50% 42%, rgba(0,0,0,0) 58%, rgba(5,5,9,.34) 100%); }
+.scn::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .05; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+.scn-moon { box-shadow: 0 0 18px 4px rgba(255,246,222,.12); }
+.cover::after { background: linear-gradient(180deg, rgba(8,7,11,.04) 40%, rgba(8,7,11,.42) 100%); }

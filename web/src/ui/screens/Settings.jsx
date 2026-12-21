@@ -47,9 +47,12 @@ function VoiceSection({ st }) {
             </select>
           )}
         </div>
+        <div class="row col"><span class="row-main"><b>음성 느낌</b><span>명상에 어울리는 차분함으로 한 번에</span></span><Chips options={[{ id: 'calm', name: '차분하게' }, { id: 'normal', name: '보통' }, { id: 'slow', name: '느긋하게' }]} value={s.rate <= 0.75 ? 'slow' : s.rate >= 0.92 ? 'normal' : 'calm'} onChange={(v) => { const p = { calm: [0.82, 0.9, 1.4], normal: [0.95, 1, 1], slow: [0.72, 0.85, 1.8] }[v]; actions.set('rate', p[0]); actions.set('pitch', p[1]); actions.set('pauseScale', p[2]); }} /></div>
         <div class="row col"><span class="row-main"><b>빠르기</b><span>{s.rate < 0.85 ? '느리게' : s.rate > 1.02 ? '빠르게' : '보통'} · {Math.round(s.rate * 100)}%</span></span><Range value={s.rate} min={0.6} max={1.3} step={0.05} label="말 빠르기" onInput={(v) => actions.set('rate', v)} /></div>
         <div class="row col"><span class="row-main"><b>높낮이</b><span>{Math.round(s.pitch * 100)}%</span></span><Range value={s.pitch} min={0.7} max={1.3} step={0.05} label="목소리 높낮이" onInput={(v) => actions.set('pitch', v)} /></div>
         <div class="row col"><span class="row-main"><b>목소리 크기</b><span>{Math.round(s.voiceVol * 100)}%</span></span><Range value={s.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
+        <div class="row col"><span class="row-main"><b>문장 사이 쉼</b><span>{Math.round((s.pauseScale == null ? 1.4 : s.pauseScale) * 100)}%</span></span><Range value={s.pauseScale == null ? 1.4 : s.pauseScale} min={0.6} max={2.2} step={0.1} label="문장 사이 쉼" onInput={(v) => actions.set('pauseScale', v)} /></div>
+        <Row title="배경음 낮추기" desc="안내 음성이 나올 때 배경음을 줄여요"><Toggle on={s.duckAmbient !== false} onChange={(v) => actions.set('duckAmbient', v)} label="배경음 낮추기" /></Row>
         <Row title="들어 보기" desc="지금 설정으로 한 문장을 읽어요" onClick={test} icon="volume" />
       </div>
       <p class="hint">달숨은 녹음된 목소리 대신 기기의 글 읽기 기능(TTS, 글자를 소리로 바꿔 주는 기능)을 씁니다. {P.kind === 'ios' ? '목소리가 어색하면 iPhone 설정 앱의 손쉬운 사용 메뉴에서 읽어 주기에 쓰는 음성을 더 좋은 품질로 내려받아 보세요(메뉴 이름은 iOS 버전마다 조금 다릅니다).' : '목소리가 어색하거나 나오지 않으면 기기 설정에서 고른 언어의 음성을 내려받아 주세요.'}
@@ -115,6 +118,8 @@ export function SettingsPage() {
           <Row title="화면 켜 두기" desc="명상하는 동안 화면이 꺼지지 않아요(잠들기 명상 제외)"><Toggle on={s.keepAwake} onChange={(v) => actions.set('keepAwake', v)} label="화면 켜 두기" /></Row>
           <Row title="진동" desc="호흡이 바뀔 때 짧게 알려요"><Toggle on={s.haptics} onChange={(v) => actions.set('haptics', v)} label="진동" /></Row>
           <Row title="호흡 안내음" desc="들숨엔 올라가고 날숨엔 내려가는 낮은 음"><Toggle on={s.breathTones} onChange={(v) => actions.set('breathTones', v)} label="호흡 안내음" /></Row>
+          <Row title="다음 명상 이어서" desc="끝나면 같은 갈래의 다음 명상을 이어서 재생해요"><Toggle on={!!s.autoNext} onChange={(v) => actions.set('autoNext', v)} label="다음 명상 이어서" /></Row>
+          <div class="row col"><span class="row-main"><b>배경음 크기</b><span>{Math.round(s.ambientVol * 100)}%</span></span><Range value={s.ambientVol} min={0} max={1} step={0.05} label="배경음 크기" onInput={(v) => player.setAmbVol(v)} /></div>
           <div class="row col"><span class="row-main"><b>기본 배경음</b><span>명상에 정해진 소리가 없을 때 써요</span></span>
             <select class="select" value={s.defaultAmbient} aria-label="기본 배경음" onChange={(e) => actions.set('defaultAmbient', e.target.value)}>
               <option value="">없음</option>{SOUNDS.map((x) => <option value={x.id}>{x.name}</option>)}

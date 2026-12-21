@@ -9,7 +9,7 @@ const DEFAULT = () => ({
   profile: { name: '', createdAt: Date.now(), goalMin: 10 },
   onboarded: false,
   settings: {
-    theme: 'time', voiceId: '', rate: 0.9, pitch: 1, voiceVol: 1, ambientVol: 0.55, defaultAmbient: '',
+    theme: 'time', voiceId: '', rate: 0.82, pitch: 0.9, voiceVol: 1, ambientVol: 0.45, defaultAmbient: '', pauseScale: 1.4, duckAmbient: true, autoNext: false,
     bell: 'bowl', startBell: true, subtitles: true, keepAwake: true, haptics: true, breathTones: true,
     lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0], lang: '', plusCode: '',
   },
@@ -32,6 +32,9 @@ function merge(base, inc) {
   const out = Object.assign({}, base, inc);
   out.profile = Object.assign({}, base.profile, inc.profile);
   out.settings = Object.assign({}, base.settings, inc.settings);
+  // 1.5.0: 옛 기본값(빠르기 0.9·높낮이 1·배경음 0.55)을 그대로 쓰던 기기만 차분한 명상 음성으로 옮긴다. 직접 바꾼 값은 건드리지 않는다.
+  if (inc.settings && inc.settings.rate === 0.9 && inc.settings.pitch === 1) { out.settings.rate = 0.82; out.settings.pitch = 0.9; }
+  if (inc.settings && inc.settings.ambientVol === 0.55) out.settings.ambientVol = 0.45;
   out.ttsCal = Object.assign({}, base.ttsCal, inc.ttsCal);
   for (const k of ['history', 'favorites', 'journal', 'moods', 'mixes', 'reminders']) if (!Array.isArray(out[k])) out[k] = base[k];
   for (const k of ['courses', 'badges']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
