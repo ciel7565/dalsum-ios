@@ -10,7 +10,7 @@ const DEFAULT = () => ({
   onboarded: false,
   settings: {
     theme: 'time', voiceId: '', rate: 0.82, pitch: 0.9, voiceVol: 1, ambientVol: 0.45, defaultAmbient: '', pauseScale: 1.4, duckAmbient: true, autoNext: false,
-    voiceStyle: 'calm', emotion: 'none', toneBright: -0.1, bellVol: 0.45, duckLevel: 0.55,
+    voiceStyle: 'calm', emotion: 'none', toneBright: -0.1, bellVol: 0.45, duckLevel: 0.55, tonePreset: 'mid', toneSemi: 0, myTones: [],
     bell: 'bowl', startBell: true, subtitles: true, subtitleSize: 'normal', favSort: 'recent', keepAwake: true, haptics: true, breathTones: true,
     lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0], lang: '', plusCode: '',
   },
@@ -140,6 +140,8 @@ function checkBadges(d) {
 export const actions = {
   set(key, val) { update((d) => { d.settings = Object.assign({}, d.settings, { [key]: val }); }); },
   setMany(patch) { update((d) => { d.settings = Object.assign({}, d.settings, patch); }); },
+  saveMyTone() { const s = state.settings; const list = Array.isArray(s.myTones) ? s.myTones : []; const item = { id: uid(), name: '내 톤 ' + (list.length + 1), toneSemi: s.toneSemi || 0, toneBright: s.toneBright || 0, rate: s.rate, pitch: s.pitch, voiceStyle: s.voiceStyle, emotion: s.emotion, pauseScale: s.pauseScale }; update((d) => { d.settings = Object.assign({}, d.settings, { myTones: [item].concat(list).slice(0, 12) }); }); return item; },
+  deleteMyTone(id) { update((d) => { d.settings = Object.assign({}, d.settings, { myTones: (d.settings.myTones || []).filter((x) => x.id !== id) }); }); },
   profile(patch) { update((d) => { d.profile = Object.assign({}, d.profile, patch); }); },
   onboarded() { update((d) => { d.onboarded = true; }); },
   // 명상 기록. 새로 얻은 배지 목록을 돌려준다.

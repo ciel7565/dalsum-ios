@@ -8,6 +8,7 @@ import { getState, actions, stats, onSettings } from './store.js';
 import { lang, ttsLang, scriptLine } from './i18n.js';
 import { flatten, speakMs, LENGTHS, BREATHS, catById, SESSIONS } from './data/catalog.js';
 import { slotOf, syllables, pauseMarks, uid } from './lib/util.js';
+import { effectivePitch } from './voice-style.js';
 
 const speed = P.mock || 1;
 // iOS에서는 화면이 꺼지면 이 코드가 멈출 수 있다. 그래서 말·종·배경음 끄기의 "계획"을 시작할 때 기기 쪽에 넘겨 두고,
@@ -139,7 +140,7 @@ async function speakFrom(i, lead) {
   i = Math.max(0, Math.min(st.items.length - 1, i));
   needSpeak = false;
   if (!lead) { itemWall = performance.now(); set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }
-  const r = await P.tts.play(st.items, { start: i, rate: st.rate || s.rate, lang: st.vlang || 'ko-KR', pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lead: lead || 0, end: NATIVE && plan ? engine.nativeEnd(plan) : null });
+  const r = await P.tts.play(st.items, { start: i, rate: st.rate || s.rate, lang: st.vlang || 'ko-KR', pitch: effectivePitch(s), volume: s.voiceVol, voice: s.voiceId, lead: lead || 0, end: NATIVE && plan ? engine.nativeEnd(plan) : null });
   if (my === token && r && r.voiced === false && !st.silent) set({ silent: true, silentLang: st.vlang || 'ko-KR' });
 }
 function calibrate(i, ms) {
@@ -162,7 +163,7 @@ P.on('tts', (e) => {
 });
 
 // ── 설정 실시간 반영 (1.7.0): 재생 중에 설정을 바꿔도 바로 적용한다
-const VOICE_KEYS = ['rate', 'pitch', 'voiceVol', 'voiceId', 'pauseScale', 'voiceStyle', 'emotion'];
+const VOICE_KEYS = ['rate', 'pitch', 'voiceVol', 'voiceId', 'pauseScale', 'voiceStyle', 'emotion', 'toneSemi', 'tonePreset'];
 function duckedVol(s) { return s.duckAmbient === false ? s.ambientVol : s.ambientVol * (s.duckLevel == null ? 0.55 : s.duckLevel); }
 function applyAmbient(s) {
   if (st.status === 'idle' || st.status === 'done' || st.sleepEnds) return; // 취침 페이드 중에는 건드리지 않는다

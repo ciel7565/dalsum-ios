@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
 import { Moon, MoodFace } from '../art.jsx';
 import { Sheet, AmbPicker, Range, Chips, SessionRow, useTick } from '../common.jsx';
-import { VOICE_STYLES, applyStyleEmotion, toneLabel } from '../../voice-style.js';
+import { VOICE_STYLES, applyStyleEmotion, toneLabel, TONE_PRESETS, applyTonePreset, semiLabel } from '../../voice-style.js';
 import { nav, ui, useUi } from '../ui.js';
 import { useStore, actions } from '../../store.js';
 import { player, usePlayer } from '../../player.js';
@@ -55,6 +55,9 @@ function AmbSheet({ ps, st }) {
         <Chips options={VOICE_STYLES.map((x) => ({ id: x.id, name: x.name }))} value={st.settings.voiceStyle || 'calm'} onChange={(v) => actions.setMany(applyStyleEmotion(v, st.settings.emotion))} />
         <div class="mixer-row"><Icon name="volume" size={20} /><Range value={st.settings.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
         <div class="mixer-row"><span class="mixer-lab">빠르기 {Math.round(st.settings.rate * 100)}%</span><Range value={st.settings.rate} min={0.6} max={1.3} step={0.05} label="말 빠르기" onInput={(v) => actions.set('rate', v)} /></div>
+        <h4>목소리 톤 <small>{semiLabel(st.settings.toneSemi || 0)} · 다음 문장부터</small></h4>
+        <Chips options={TONE_PRESETS.map((x) => ({ id: x.id, name: x.name }))} value={st.settings.tonePreset || 'mid'} onChange={(v) => actions.setMany(applyTonePreset(v))} />
+        <div class="mixer-row"><span class="mixer-lab">톤 반음 {st.settings.toneSemi || 0}</span><Range value={st.settings.toneSemi || 0} min={-12} max={12} step={1} label="톤 반음 조절" onInput={(v) => actions.setMany({ toneSemi: v, tonePreset: 'custom' })} /></div>
         <div class="mixer-row"><span class="mixer-lab">높낮이 {Math.round(st.settings.pitch * 100)}%</span><Range value={st.settings.pitch} min={0.7} max={1.3} step={0.05} label="목소리 높낮이" onInput={(v) => actions.set('pitch', v)} /></div>
       </>}
       <h4>음색 밝기 <small>{toneLabel(st.settings.toneBright || 0)} · 바로 바뀌어요</small></h4>

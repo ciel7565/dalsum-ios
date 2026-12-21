@@ -38,3 +38,20 @@ export function applyStyleEmotion(styleId, emotionId) {
   };
 }
 export const toneLabel = (v) => v <= -0.6 ? '아주 어둡게' : v <= -0.25 ? '어둡게' : v < 0.25 ? '자연스럽게' : v < 0.6 ? '밝게' : '아주 밝게';
+
+// 목소리 톤 프리셋 (1.8.0): 반음(semi) 단위 높낮이 + 음색 밝기 조합. TTS 자체 음색 변환은 아니고 피치·필터 인상 조절이다.
+export const TONE_PRESETS = [
+  { id: 'deep', name: '깊은 톤', desc: '아주 낮고 어둡게', semi: -6, bright: -0.6 },
+  { id: 'low', name: '낮은 톤', desc: '낮고 차분하게', semi: -4, bright: -0.4 },
+  { id: 'warm', name: '따뜻한 톤', desc: '포근하고 부드럽게', semi: -2, bright: 0.05 },
+  { id: 'soft', name: '부드러운 톤', desc: '살짝 낮고 매끄럽게', semi: -1, bright: -0.2 },
+  { id: 'mid', name: '중간 톤', desc: '기본 높낮이 그대로', semi: 0, bright: -0.1 },
+  { id: 'clear', name: '맑은 톤', desc: '또렷하고 밝게', semi: 1, bright: 0.5 },
+  { id: 'bright', name: '밝은 톤', desc: '가볍고 환하게', semi: 2, bright: 0.7 },
+  { id: 'high', name: '높은 톤', desc: '높고 경쾌하게', semi: 3, bright: 0.4 },
+];
+export const tonePresetById = (id) => TONE_PRESETS.find((x) => x.id === id) || TONE_PRESETS[4];
+export function applyTonePreset(id) { const p = tonePresetById(id); return { tonePreset: p.id, toneSemi: p.semi, toneBright: p.bright }; }
+// 실제 TTS 피치: 기본 높낮이에 반음 이동을 곱한다 (기기 허용 0.5~2.0)
+export const effectivePitch = (s) => +clamp((s.pitch || 1) * Math.pow(2, clamp(s.toneSemi || 0, -12, 12) / 12), 0.5, 2).toFixed(3);
+export const semiLabel = (v) => !v ? '기본 높낮이' : (v > 0 ? '+' : '') + v + '반음' + (v > 0 ? ' 높게' : ' 낮게');

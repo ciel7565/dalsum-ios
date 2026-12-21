@@ -12,7 +12,7 @@ import { engine, BELL_LIST } from '../../audio/engine.js';
 import { player } from '../../player.js';
 import { SCENES } from '../../data/scenes.js';
 import { P } from '../../platform.js';
-import { VOICE_STYLES, EMOTIONS, applyStyleEmotion, styleById, emotionById, toneLabel } from '../../voice-style.js';
+import { VOICE_STYLES, EMOTIONS, applyStyleEmotion, styleById, emotionById, toneLabel, TONE_PRESETS, applyTonePreset, tonePresetById, effectivePitch, semiLabel } from '../../voice-style.js';
 import { WEEK, pad2, dateKey } from '../../lib/util.js';
 
 const MOTIONS = [{ id: 'rich', name: '풍부하게' }, { id: 'calm', name: '가볍게' }];
@@ -36,7 +36,7 @@ function VoiceSection({ st }) {
     if (player.state.status !== 'idle') { nav.toast('명상이 끝난 뒤에 들어 볼 수 있어요'); return; }
     previewOn.current = true;
     const cur = st.settings;
-    const r = await P.tts.speak(sampleLine(), { rate: cur.rate, pitch: cur.pitch, volume: cur.voiceVol, voice: cur.voiceId, lang: ttsLang() });
+    const r = await P.tts.speak(sampleLine(), { rate: cur.rate, pitch: effectivePitch(cur), volume: cur.voiceVol, voice: cur.voiceId, lang: ttsLang() });
     if (r && r.voiced === false) nav.toast('고른 언어의 음성을 찾지 못했어요. 아래 안내를 확인해 주세요');
   };
   // 들어 보기를 켠 뒤에는 음성 설정을 바꿀 때마다 새 설정으로 다시 들려준다(실시간 미리듣기)
@@ -44,7 +44,7 @@ function VoiceSection({ st }) {
     if (!previewOn.current || player.state.status !== 'idle') return;
     const t = setTimeout(test, 600);
     return () => clearTimeout(t);
-  }, [s.rate, s.pitch, s.voiceVol, s.voiceId, s.voiceStyle, s.emotion]);
+  }, [s.rate, s.pitch, s.voiceVol, s.voiceId, s.voiceStyle, s.emotion, s.toneSemi, s.tonePreset]);
   return (
     <Section title="안내 음성">
       <div class="card list">
@@ -57,9 +57,15 @@ function VoiceSection({ st }) {
             </select>
           )}
         </div>
-        <div class="row col"><span class="row-main"><b>음성 스타일</b><span>{styleById(s.voiceStyle).desc}</span></span><Chips options={VOICE_STYLES.map((x) => ({ id: x.id, name: x.name }))} value={s.voiceStyle || 'calm'} onChange={(v) => { actions.setMany(applyStyleEmotion(v, s.emotion)); engine.setTone(applyStyleEmotion(v, s.emotion).toneBright); }} /></div>
-        <div class="row col"><span class="row-main"><b>감정</b><span>{emotionById(s.emotion).desc}</span></span><Chips options={EMOTIONS.map((x) => ({ id: x.id, name: x.name }))} value={s.emotion || 'none'} onChange={(v) => { actions.setMany(applyStyleEmotion(s.voiceStyle, v)); engine.setTone(applyStyleEmotion(s.voiceStyle, v).toneBright); }} /></div>
-        <div class="row col"><span class="row-main"><b>음색 밝기</b><span>{toneLabel(s.toneBright || 0)} · 배경음·종소리 음색과 목소리 인상</span></span><Range value={s.toneBright || 0} min={-1} max={1} step={0.1} label="음색 밝기" onInput={(v) => { actions.set('toneBright', v); engine.setTone(v); }} /></div>
+        <div class="row col"><span class="row-main"><b>음성 스타일</b><span>{styleById(s.voiceStyle).desc}</span></span><Chips options={VOICE_STYLES.map((x) => ({ id: x.id, name: x.name }))} value={s.voiceStyle || 'calm'} onChange={(v) => actions.setMany(applyStyleEmotion(v, s.emotion))} /></div>
+        <div class="row col"><span class="row-main"><b>감정</b><span>{emotionById(s.emotion).desc}</span></span><Chips options={EMOTIONS.map((x) => ({ id: x.id, name: x.name }))} value={s.emotion || 'none'} onChange={(v) => actions.setMany(applyStyleEmotion(s.voiceStyle, v))} /></div>
+        <div class="row col"><span class="row-main"><b>목소리 톤</b><span>{tonePresetById(s.tonePreset).desc} · 재생 중에도 다음 문장부터 바로 바뀌어요</span></span><Chips options={TONE_PRESETS.map((x) => ({ id: x.id, name: x.name }))} value={s.tonePreset || 'mid'} onChange={(v) => actions.setMany(applyTonePreset(v))} /></div>
+        <div class="row col"><span class="row-main"><b>톤 높낮이 미세 조절</b><span>{semiLabel(s.toneSemi || 0)} · -12~+12반음</span></span><Range value={s.toneSemi || 0} min={-12} max={12} step={1} label="톤 반음 조절" onInput={(v) => actions.setMany({ toneSemi: v, tonePreset: 'custom' })} /></div>
+        <div class="row col"><span class="row-main"><b>내 톤</b><span>지금 톤·밝기·빠르기 조합을 저장해 두고 바로 불러와요</span></span>
+          <div class="chips">{(s.myTones || []).map((x) => <button type="button" class="chip" onClick={() => actions.setMany({ toneSemi: x.toneSemi, toneBright: x.toneBright, rate: x.rate, pitch: x.pitch, voiceStyle: x.voiceStyle, emotion: x.emotion, pauseScale: x.pauseScale, tonePreset: 'custom' })}>{x.name}</button>)}
+          <button type="button" class="chip" onClick={() => { actions.saveMyTone(); nav.toast('지금 톤을 저장했어요'); }}>+ 지금 톤 저장</button>
+          {(s.myTones || []).length > 0 && <button type="button" class="chip" onClick={() => actions.deleteMyTone(s.myTones[0].id)}>최근 저장 지우기</button>}</div></div>
+        <div class="row col"><span class="row-main"><b>음색 밝기</b><span>{toneLabel(s.toneBright || 0)} · 배경음·종소리 음색과 목소리 인상</span></span><Range value={s.toneBright || 0} min={-1} max={1} step={0.1} label="음색 밝기" onInput={(v) => actions.set('toneBright', v)} /></div>
         <div class="row col"><span class="row-main"><b>빠르기</b><span>{s.rate < 0.85 ? '느리게' : s.rate > 1.02 ? '빠르게' : '보통'} · {Math.round(s.rate * 100)}%</span></span><Range value={s.rate} min={0.6} max={1.3} step={0.05} label="말 빠르기" onInput={(v) => actions.set('rate', v)} /></div>
         <div class="row col"><span class="row-main"><b>높낮이</b><span>{Math.round(s.pitch * 100)}%</span></span><Range value={s.pitch} min={0.7} max={1.3} step={0.05} label="목소리 높낮이" onInput={(v) => actions.set('pitch', v)} /></div>
         <div class="row col"><span class="row-main"><b>목소리 크기</b><span>{Math.round(s.voiceVol * 100)}%</span></span><Range value={s.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
