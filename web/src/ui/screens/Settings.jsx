@@ -12,6 +12,7 @@ import { engine, BELL_LIST } from '../../audio/engine.js';
 import { player } from '../../player.js';
 import { SCENES } from '../../data/scenes.js';
 import { P } from '../../platform.js';
+import { VOICE_STYLES, EMOTIONS, applyStyleEmotion, styleById, emotionById, toneLabel } from '../../voice-style.js';
 import { WEEK, pad2, dateKey } from '../../lib/util.js';
 
 const MOTIONS = [{ id: 'rich', name: '풍부하게' }, { id: 'calm', name: '가볍게' }];
@@ -47,12 +48,16 @@ function VoiceSection({ st }) {
             </select>
           )}
         </div>
-        <div class="row col"><span class="row-main"><b>음성 느낌</b><span>명상에 어울리는 차분함으로 한 번에</span></span><Chips options={[{ id: 'calm', name: '차분하게' }, { id: 'normal', name: '보통' }, { id: 'slow', name: '느긋하게' }]} value={s.rate <= 0.75 ? 'slow' : s.rate >= 0.92 ? 'normal' : 'calm'} onChange={(v) => { const p = { calm: [0.82, 0.9, 1.4], normal: [0.95, 1, 1], slow: [0.72, 0.85, 1.8] }[v]; actions.set('rate', p[0]); actions.set('pitch', p[1]); actions.set('pauseScale', p[2]); }} /></div>
+        <div class="row col"><span class="row-main"><b>음성 스타일</b><span>{styleById(s.voiceStyle).desc}</span></span><Chips options={VOICE_STYLES.map((x) => ({ id: x.id, name: x.name }))} value={s.voiceStyle || 'calm'} onChange={(v) => { actions.setMany(applyStyleEmotion(v, s.emotion)); engine.setTone(applyStyleEmotion(v, s.emotion).toneBright); }} /></div>
+        <div class="row col"><span class="row-main"><b>감정</b><span>{emotionById(s.emotion).desc}</span></span><Chips options={EMOTIONS.map((x) => ({ id: x.id, name: x.name }))} value={s.emotion || 'none'} onChange={(v) => { actions.setMany(applyStyleEmotion(s.voiceStyle, v)); engine.setTone(applyStyleEmotion(s.voiceStyle, v).toneBright); }} /></div>
+        <div class="row col"><span class="row-main"><b>음색 밝기</b><span>{toneLabel(s.toneBright || 0)} · 배경음·종소리 음색과 목소리 인상</span></span><Range value={s.toneBright || 0} min={-1} max={1} step={0.1} label="음색 밝기" onInput={(v) => { actions.set('toneBright', v); engine.setTone(v); }} /></div>
         <div class="row col"><span class="row-main"><b>빠르기</b><span>{s.rate < 0.85 ? '느리게' : s.rate > 1.02 ? '빠르게' : '보통'} · {Math.round(s.rate * 100)}%</span></span><Range value={s.rate} min={0.6} max={1.3} step={0.05} label="말 빠르기" onInput={(v) => actions.set('rate', v)} /></div>
         <div class="row col"><span class="row-main"><b>높낮이</b><span>{Math.round(s.pitch * 100)}%</span></span><Range value={s.pitch} min={0.7} max={1.3} step={0.05} label="목소리 높낮이" onInput={(v) => actions.set('pitch', v)} /></div>
         <div class="row col"><span class="row-main"><b>목소리 크기</b><span>{Math.round(s.voiceVol * 100)}%</span></span><Range value={s.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
         <div class="row col"><span class="row-main"><b>문장 사이 쉼</b><span>{Math.round((s.pauseScale == null ? 1.4 : s.pauseScale) * 100)}%</span></span><Range value={s.pauseScale == null ? 1.4 : s.pauseScale} min={0.6} max={2.2} step={0.1} label="문장 사이 쉼" onInput={(v) => actions.set('pauseScale', v)} /></div>
         <Row title="배경음 낮추기" desc="안내 음성이 나올 때 배경음을 줄여요"><Toggle on={s.duckAmbient !== false} onChange={(v) => actions.set('duckAmbient', v)} label="배경음 낮추기" /></Row>
+        <div class="row col"><span class="row-main"><b>배경음 낮추는 정도</b><span>안내 중 배경음 {Math.round((s.duckLevel == null ? 0.55 : s.duckLevel) * 100)}%</span></span><Range value={s.duckLevel == null ? 0.55 : s.duckLevel} min={0.2} max={1} step={0.05} label="배경음 낮추는 정도" onInput={(v) => actions.set('duckLevel', v)} /></div>
+        <div class="row col"><span class="row-main"><b>종소리 크기</b><span>{Math.round((s.bellVol == null ? 0.45 : s.bellVol) * 100)}%</span></span><Range value={s.bellVol == null ? 0.45 : s.bellVol} min={0.1} max={1} step={0.05} label="종소리 크기" onInput={(v) => actions.set('bellVol', v)} /></div>
         <Row title="들어 보기" desc="지금 설정으로 한 문장을 읽어요" onClick={test} icon="volume" />
       </div>
       <p class="hint">달숨은 녹음된 목소리 대신 기기의 글 읽기 기능(TTS, 글자를 소리로 바꿔 주는 기능)을 씁니다. {P.kind === 'ios' ? '목소리가 어색하면 iPhone 설정 앱의 손쉬운 사용 메뉴에서 읽어 주기에 쓰는 음성을 더 좋은 품질로 내려받아 보세요(메뉴 이름은 iOS 버전마다 조금 다릅니다).' : '목소리가 어색하거나 나오지 않으면 기기 설정에서 고른 언어의 음성을 내려받아 주세요.'}

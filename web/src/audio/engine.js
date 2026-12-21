@@ -78,8 +78,13 @@ class Engine {
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -8; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.004; comp.release.value = 0.25;
     this.master.connect(comp); comp.connect(ctx.destination);
-    this.ambBus = ctx.createGain(); this.ambBus.gain.value = this.ambVol; this.ambBus.connect(this.master);
-    this.fxBus = ctx.createGain(); this.fxBus.gain.value = 1; this.fxBus.connect(this.master);
+    // 음색 밝기/어두움: 로우패스(어둡게)+하이셸프(밝게) 체인. 배경음·종·효과음에 적용된다.
+    this.toneLP = ctx.createBiquadFilter(); this.toneLP.type = 'lowpass'; this.toneLP.Q.value = 0.4;
+    this.toneShelf = ctx.createBiquadFilter(); this.toneShelf.type = 'highshelf'; this.toneShelf.frequency.value = 3800;
+    this.toneLP.connect(this.toneShelf); this.toneShelf.connect(this.master);
+    this._applyTone(this.toneBright || 0);
+    this.ambBus = ctx.createGain(); this.ambBus.gain.value = this.ambVol; this.ambBus.connect(this.toneLP);
+    this.fxBus = ctx.createGain(); this.fxBus.gain.value = 1; this.fxBus.connect(this.toneLP);
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     return ctx;
   }
@@ -159,6 +164,15 @@ class Engine {
   isPlaying(id) { return this.playing.has(id) || id in this.wanted; }
   get active() { return Object.keys(this.wanted); }
   setAmbientVolume(v, sec = 0.2) { this.ambVol = clamp(v, 0, 1); if (this.ctx) this._ramp(this.ambBus.gain, this.ambVol, sec); }
+  // 음색 밝기 -1(어둡게)~1(밝게)
+  _applyTone(v) {
+    if (!this.toneLP) return;
+    const t = this.ctx.currentTime;
+    const cutoff = v < 0 ? 18000 * Math.pow(0.12, -v) : 18000; // 어두울수록 고음 차단
+    const shelf = v > 0 ? v * 7 : v * 5; // 밝으면 고음 강조, 어두우면 고음 감소
+    try { this.toneLP.frequency.setTargetAtTime(Math.max(900, cutoff), t, 0.15); this.toneShelf.gain.setTargetAtTime(shelf, t, 0.15); } catch (e) {}
+  }
+  setTone(v) { this.toneBright = clamp(v, -1, 1); if (this.ctx) this._applyTone(this.toneBright); }
   // 지금부터 sec초 동안 배경음을 서서히 줄인 뒤 끈다 (취침 타이머)
   fadeOutAll(sec, done) {
     if (!this.ctx) { if (done) done(); return; }

@@ -127,6 +127,7 @@ export class NativeEngine {
   isPlaying(id) { return id in this.wanted; }
   get active() { return Object.keys(this.wanted); }
   setAmbientVolume(v, sec = 0.2) { this.ambVol = clamp(v, 0, 1); send('amb', { vol: this.ambVol, sec }); }
+  setTone(v) { this.toneBright = clamp(v, -1, 1); } // iOS 네이티브 재생기는 필터 미지원 — 값만 보관
 
   // delay초 뒤(또는 엔진 시계 at초)부터 fade초에 걸쳐 배경음을 줄이고 끈 뒤 재생을 마친다. 실행은 기기 쪽이 한다.
   scheduleFade(delay, fade, done, at) {

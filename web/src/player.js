@@ -91,7 +91,7 @@ function endPlan() {
   const s = getState().settings;
   const bell = s.bell !== 'none' ? s.bell : '';
   const keep = st.sleep && st.amb && s.sleepKeepMin > 0 ? s.sleepKeepMin * 60 : 0;
-  return { bell, vol: 0.42, tail: bell ? 4.2 : 0.9, keep, fade: keep ? 45 : 8 };
+  return { bell, vol: s.bellVol == null ? 0.42 : s.bellVol, tail: bell ? 4.2 : 0.9, keep, fade: keep ? 45 : 8 };
 }
 async function startGuided(session, opt = {}) {
   if (plusLocked('sessions', session.id)) { openPlus('locked'); return; }   // 플러스 명상인데 아직 열지 않았으면 플러스 화면을 띄운다
@@ -122,10 +122,11 @@ async function startGuided(session, opt = {}) {
   plan = endPlan();
   const id = uid();
   remember(id);
-  engine.setAmbientVolume(s.duckAmbient === false ? s.ambientVol : s.ambientVol * 0.55, 0.05);   // 안내 음성이 배경음에 묻히지 않게 낮춘다
+  engine.setTone(s.toneBright || 0);
+  engine.setAmbientVolume(s.duckAmbient === false ? s.ambientVol : s.ambientVol * (s.duckLevel == null ? 0.55 : s.duckLevel), 0.05);   // 안내 음성이 배경음에 묻히지 않게 낮춘다
   engine.setMix(amb ? { [amb]: 1 } : {}, 4);
   let lead = 1400;
-  if (s.startBell && s.bell !== 'none') { engine.bell(s.bell, 0, 0.45); lead = 3400; }
+  if (s.startBell && s.bell !== 'none') { engine.bell(s.bell, 0, s.bellVol == null ? 0.45 : s.bellVol); lead = 3400; }
   P.playback.start({ title: session.title, sub: cat.name, playing: true, id });
   P.keepAwake(s.keepAwake && session.cat !== 'sleep');
   startTick();
