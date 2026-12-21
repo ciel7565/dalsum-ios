@@ -53,10 +53,11 @@ const isNative = kind !== 'web';
 class WebTts {
   constructor() { this.gen = 0; this.timer = 0; }
   get synth() { return !MOCK && w.speechSynthesis && typeof w.SpeechSynthesisUtterance === 'function' ? w.speechSynthesis : null; }
-  voices() {
+  voices(langTag) {
     const sy = this.synth;
     if (!sy) return [];
-    return sy.getVoices().filter((v) => /^ko/i.test(v.lang)).map((v) => ({ id: v.voiceURI, name: v.name, lang: v.lang }));
+    const want = String(langTag || 'ko-KR').split('-')[0].toLowerCase();
+    return sy.getVoices().filter((v) => String(v.lang || '').toLowerCase().startsWith(want)).map((v) => ({ id: v.voiceURI, name: v.name, lang: v.lang }));
   }
   play(items, opt, silent) {
     this.stop();
@@ -64,7 +65,7 @@ class WebTts {
     let i = opt.start || 0;
     const speed = MOCK || 1;
     const sy = silent ? null : this.synth;
-    const useSynth = sy && this.voices().length > 0;
+    const useSynth = sy && this.voices(opt.lang).length > 0;
     const next = () => {
       if (gen !== this.gen) return;
       if (i >= items.length) { emit('tts', { type: 'end' }); return; }
@@ -80,8 +81,9 @@ class WebTts {
       };
       if (useSynth) {
         const u = new SpeechSynthesisUtterance(it.t);
-        u.lang = 'ko-KR'; u.rate = opt.rate || 1; u.pitch = opt.pitch || 1; u.volume = opt.volume == null ? 1 : opt.volume;
-        const v = sy.getVoices().find((x) => x.voiceURI === opt.voice) || sy.getVoices().find((x) => /^ko/i.test(x.lang));
+        u.lang = opt.lang || 'ko-KR'; u.rate = opt.rate || 1; u.pitch = opt.pitch || 1; u.volume = opt.volume == null ? 1 : opt.volume;
+        const want = String(opt.lang || 'ko-KR').split('-')[0].toLowerCase();
+        const v = sy.getVoices().find((x) => x.voiceURI === opt.voice && String(x.lang || '').toLowerCase().startsWith(want)) || sy.getVoices().find((x) => String(x.lang || '').toLowerCase().startsWith(want));
         if (v) u.voice = v;
         u.onend = done; u.onerror = done;
         this.timer = setTimeout(done, speakMs(it.t, 5, opt.rate || 1) * 3 + 4000); // 음성 이벤트가 오지 않을 때의 안전장치
@@ -114,15 +116,15 @@ export const P = {
     try { localStorage.setItem('dalsum.state', json); } catch (e) {}
   },
   tts: {
-    async voices() {
-      if (isNative) { const r = await native('tts.voices'); return (r && r.voices) || []; }
-      return webTts.voices();
+    async voices(langTag) {
+      if (isNative) { const r = await native('tts.voices', { lang: langTag || 'ko-KR' }); return (r && r.voices) || []; }
+      return webTts.voices(langTag);
     },
     // 반환: {ok, voiced} — voiced가 false면 소리 없이 자막만 진행 중
     async play(items, opt) {
       if (isNative && !MOCK) {
         // lead(첫 문장 전 기다림)와 end(말이 끝난 뒤 할 일)는 iOS만 쓴다. 화면이 꺼져도 기기 쪽이 혼자 끝까지 진행하기 위해서다.
-        const r = await native('tts.play', { items, start: opt.start || 0, rate: opt.rate, pitch: opt.pitch, volume: opt.volume, voice: opt.voice || '', lead: opt.lead || 0, end: opt.end || null });
+        const r = await native('tts.play', { items, start: opt.start || 0, rate: opt.rate, pitch: opt.pitch, volume: opt.volume, voice: opt.voice || '', lang: opt.lang || 'ko-KR', lead: opt.lead || 0, end: opt.end || null });
         if (r && r.ok) { nativeSilent = false; return { ok: true, voiced: true }; }
         nativeSilent = true;
         webTts.play(items, opt, true);

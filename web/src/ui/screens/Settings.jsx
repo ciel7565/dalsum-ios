@@ -3,6 +3,7 @@ import { Icon } from '../icons.jsx';
 import { Page, Row, Toggle, Seg, Range, Chips, Section } from '../common.jsx';
 import { nav } from '../ui.js';
 import { LangSheet, langName } from '../LangPicker.jsx';
+import { ttsLang, sampleLine, onLang } from '../../i18n.js';
 import { openPlus, plusLabel } from '../../plus.js';
 import { useStore, actions } from '../../store.js';
 import { LENGTHS } from '../../data/catalog.js';
@@ -17,28 +18,28 @@ const MOTIONS = [{ id: 'rich', name: '풍부하게' }, { id: 'calm', name: '가�
 const THEMES = [{ id: 'time', name: '시간 따라' }, { id: 'system', name: '기기 설정' }, { id: 'light', name: '밝게' }, { id: 'dark', name: '어둡게' }];
 const GOALS = [5, 10, 15, 20, 30].map((m) => ({ id: m, name: m + '분' }));
 const KEEP = [0, 10, 20, 30, 45, 60].map((m) => ({ id: m, name: m ? m + '분' : '바로 끔' }));
-const SAMPLE = '안녕하세요. 달숨입니다. 천천히 숨을 들이쉬고, 길게 내쉽니다.';
 
 function VoiceSection({ st }) {
   const [voices, setVoices] = useState(null);
-  const load = () => P.tts.voices().then((v) => setVoices(v || []));
+  const load = () => P.tts.voices(ttsLang()).then((v) => setVoices(v || []));
   useEffect(() => {
     let t = setTimeout(load, 1500);
     load();
     const off = P.on('resume', () => { load(); clearTimeout(t); t = setTimeout(load, 1500); });
-    return () => { clearTimeout(t); off(); };
+    const offLang = onLang(() => { setVoices(null); load(); });
+    return () => { clearTimeout(t); off(); offLang(); };
   }, []);
   const s = st.settings;
   const test = async () => {
     if (player.state.status !== 'idle') { nav.toast('명상이 끝난 뒤에 들어 볼 수 있어요'); return; }
-    const r = await P.tts.speak(SAMPLE, { rate: s.rate, pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId });
-    if (r && r.voiced === false) nav.toast('한국어 음성을 찾지 못했어요. 아래 안내를 확인해 주세요');
+    const r = await P.tts.speak(sampleLine(), { rate: s.rate, pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lang: ttsLang() });
+    if (r && r.voiced === false) nav.toast('고른 언어의 음성을 찾지 못했어요. 아래 안내를 확인해 주세요');
   };
   return (
     <Section title="안내 음성">
       <div class="card list">
         <div class="row col">
-          <span class="row-main"><b>목소리</b><span>{voices == null ? '목록을 불러오는 중…' : voices.length ? '기기에 들어 있는 한국어 음성 ' + voices.length + '개' : '쓸 수 있는 한국어 음성이 없어요'}</span></span>
+          <span class="row-main"><b>목소리</b><span>{voices == null ? '목록을 불러오는 중…' : voices.length ? '기기에 들어 있는 ' + langName() + ' 음성 ' + voices.length + '개' : '쓸 수 있는 ' + langName() + ' 음성이 없어요 — 기기 설정에서 음성을 내려받아 주세요'}</span></span>
           {voices && voices.length > 0 && (
             <select class="select" value={s.voiceId} aria-label="목소리 고르기" onChange={(e) => actions.set('voiceId', e.target.value)}>
               <option value="">기기 기본 음성</option>
@@ -51,7 +52,7 @@ function VoiceSection({ st }) {
         <div class="row col"><span class="row-main"><b>목소리 크기</b><span>{Math.round(s.voiceVol * 100)}%</span></span><Range value={s.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
         <Row title="들어 보기" desc="지금 설정으로 한 문장을 읽어요" onClick={test} icon="volume" />
       </div>
-      <p class="hint">달숨은 녹음된 목소리 대신 기기의 글 읽기 기능(TTS, 글자를 소리로 바꿔 주는 기능)을 씁니다. {P.kind === 'ios' ? '목소리가 어색하면 iPhone 설정 앱의 손쉬운 사용 메뉴에서 읽어 주기에 쓰는 한국어 음성을 더 좋은 품질로 내려받아 보세요(메뉴 이름은 iOS 버전마다 조금 다릅니다).' : '목소리가 어색하거나 나오지 않으면 기기 설정에서 한국어 음성을 내려받아 주세요.'}
+      <p class="hint">달숨은 녹음된 목소리 대신 기기의 글 읽기 기능(TTS, 글자를 소리로 바꿔 주는 기능)을 씁니다. {P.kind === 'ios' ? '목소리가 어색하면 iPhone 설정 앱의 손쉬운 사용 메뉴에서 읽어 주기에 쓰는 음성을 더 좋은 품질로 내려받아 보세요(메뉴 이름은 iOS 버전마다 조금 다릅니다).' : '목소리가 어색하거나 나오지 않으면 기기 설정에서 고른 언어의 음성을 내려받아 주세요.'}
         {P.kind === 'android' && <> <button class="link" onClick={() => P.openSettings('tts')}>음성 설정 열기</button></>}
       </p>
     </Section>

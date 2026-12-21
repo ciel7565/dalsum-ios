@@ -4,6 +4,7 @@ import { Chips } from '../common.jsx';
 import { LangButton } from '../LangPicker.jsx';
 import { actions, getState } from '../../store.js';
 import { P } from '../../platform.js';
+import { ttsLang, sampleLine } from '../../i18n.js';
 import { moonPhase } from '../../lib/util.js';
 
 const GOALS = [5, 10, 15, 20].map((m) => ({ id: m, name: m + '분' }));
@@ -17,7 +18,7 @@ export function Onboarding() {
   const finish = () => { actions.profile({ name: name.trim().slice(0, 12), goalMin: goal, createdAt: Date.now() }); actions.onboarded(); };
   const test = async () => {
     const s = getState().settings;
-    const r = await P.tts.speak('반갑습니다. 달숨입니다. 편안한 자리에서, 숨 한 번부터 시작해요.', { rate: s.rate, pitch: s.pitch, volume: 1, voice: '' });
+    const r = await P.tts.speak(sampleLine(), { rate: s.rate, pitch: s.pitch, volume: 1, voice: '', lang: ttsLang() });
     setHeard(r && r.voiced === false ? 'no' : 'yes');
   };
   return (
@@ -45,10 +46,10 @@ export function Onboarding() {
       {step === 2 && (
         <div class="onb-body">
           <h2>목소리를 한번 들어 볼까요?</h2>
-          <p>안내는 기기에 들어 있는 한국어 음성이 읽어 드립니다. 소리가 나는지 먼저 확인해 보세요.</p>
+          <p>안내는 기기에 들어 있는 고른 언어의 음성이 읽어 드립니다. 소리가 나는지 먼저 확인해 보세요.</p>
           <button class="btn ghost block on-night" onClick={test}>들어 보기</button>
           {heard === 'yes' && <p class="hint">잘 들렸다면 준비가 끝났어요. 빠르기와 목소리는 설정에서 바꿀 수 있습니다.</p>}
-          {heard === 'no' && <p class="hint">한국어 음성을 찾지 못했어요. 그래도 자막과 종소리, 배경음으로 진행할 수 있고, 기기 설정에서 한국어 음성을 내려받으면 목소리가 나옵니다.</p>}
+          {heard === 'no' && <p class="hint">고른 언어의 음성을 찾지 못했어요. 그래도 자막과 종소리, 배경음으로 진행할 수 있고, 기기 설정에서 음성을 내려받으면 목소리가 나옵니다.</p>}
           <button class="btn moon block" onClick={finish}>달숨 시작하기</button>
         </div>
       )}

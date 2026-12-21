@@ -5,7 +5,7 @@ import { engine } from './audio/engine.js';
 import { soundById } from './audio/sounds.js';
 import { P } from './platform.js';
 import { getState, actions, stats } from './store.js';
-import { lang, ttsLang } from './i18n.js';
+import { lang, ttsLang, scriptLine } from './i18n.js';
 import { flatten, speakMs, LENGTHS, BREATHS, catById } from './data/catalog.js';
 import { slotOf, syllables, pauseMarks, uid } from './lib/util.js';
 
@@ -99,11 +99,15 @@ async function startGuided(session, opt = {}) {
   const my = ++token;
   const s = getState().settings;
   const len = LENGTHS.find((l) => l.id === (opt.lengthId || s.lengthId)) || LENGTHS[1];
-  // 이 명상이 지금 언어의 대본을 갖고 있으면 그 대본과 그 언어의 음성으로, 아니면 한국어로 읽는다
-  const local = session.scriptIn && lang() !== 'ko' ? session.scriptIn(lang()) : null;
-  const items = flatten(local || session.script, len.scale);
-  const rate = s.rate * (session.pace || 1), vlang = local ? ttsLang() : 'ko-KR';   // pace: 이 명상만 더 천천히 읽는 배율
-  const cps = local ? 5 : getState().ttsCal.cps;
+  // 고른 언어의 대본 번역이 있으면 그 문장과 그 언어 음성으로 읽는다.
+  // 번역이 빠진 문장이 하나라도 있으면 섞어 읽지 않고 한국어 대본+한국어 음성으로 진행한다.
+  let items = flatten(session.script, len.scale), vlang = 'ko-KR';
+  if (lang() !== 'ko') {
+    const tr = items.map((it) => scriptLine(it.t));
+    if (tr.every(Boolean)) { items = items.map((it, i) => Object.assign({}, it, { t: tr[i] })); vlang = ttsLang(); }
+  }
+  const rate = s.rate * (session.pace || 1);   // pace: 이 명상만 더 천천히 읽는 배율
+  const cps = vlang === 'ko-KR' ? getState().ttsCal.cps : 5;
   starts = []; let acc = 0;
   for (const it of items) { starts.push(acc); acc += speakMs(it.t, cps, rate) + it.p; }
   const amb = opt.amb !== undefined ? opt.amb : (session.amb || s.defaultAmbient || '');
@@ -133,7 +137,7 @@ async function speakFrom(i, lead) {
   needSpeak = false;
   if (!lead) { itemWall = performance.now(); set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }
   const r = await P.tts.play(st.items, { start: i, rate: st.rate || s.rate, lang: st.vlang || 'ko-KR', pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lead: lead || 0, end: NATIVE && plan ? engine.nativeEnd(plan) : null });
-  if (my === token && r && r.voiced === false && !st.silent) set({ silent: true });
+  if (my === token && r && r.voiced === false && !st.silent) set({ silent: true, silentLang: st.vlang || 'ko-KR' });
 }
 function calibrate(i, ms) {
   const it = st.items[i];

@@ -6,7 +6,7 @@
 import { readdirSync } from 'node:fs';
 import { open } from './testlib.mjs';
 
-const all = readdirSync('web/i18n').map((f) => f.replace('.js', '')).filter((f) => f !== 'keys');
+const all = readdirSync('web/i18n').map((f) => f.replace('.js', '')).filter((f) => f !== 'keys' && !f.startsWith('script-'));
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const LIST = !!process.env.LIST;
 const leftover = () => {

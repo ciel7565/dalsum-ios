@@ -119,7 +119,7 @@ static NSString *DSMime(NSString *ext) {
 - (NSDictionary *)fadeState;
 - (void)suspend;
 - (void)resume;
-- (NSArray *)voices;
+- (NSArray *)voices:(NSString *)langTag;
 - (NSDictionary *)ttsPlay:(NSDictionary *)a;
 - (void)ttsStop;
 - (void)ttsSetEnd:(NSDictionary *)end;
@@ -555,28 +555,33 @@ static NSString *DSMime(NSString *ext) {
 
 #pragma mark 읽어 주기
 
-- (NSArray<AVSpeechSynthesisVoice *> *)koreanVoices {
+- (NSArray<AVSpeechSynthesisVoice *> *)voicesForLang:(NSString *)langTag {
+    NSString *want = [[(langTag.length ? langTag : @"ko-KR") componentsSeparatedByString:@"-"] firstObject].lowercaseString;
     NSMutableArray *list = [NSMutableArray array];
-    for (AVSpeechSynthesisVoice *v in [AVSpeechSynthesisVoice speechVoices]) if ([v.language hasPrefix:@"ko"]) [list addObject:v];
+    for (AVSpeechSynthesisVoice *v in [AVSpeechSynthesisVoice speechVoices]) if ([v.language.lowercaseString hasPrefix:want]) [list addObject:v];
     [list sortUsingComparator:^NSComparisonResult(AVSpeechSynthesisVoice *a, AVSpeechSynthesisVoice *b) {
         if (a.quality != b.quality) return a.quality > b.quality ? NSOrderedAscending : NSOrderedDescending;
         return [a.name compare:b.name];
     }];
     return list;
 }
-- (NSArray *)voices {
+- (NSArray *)voices:(NSString *)langTag {
     NSMutableArray *out = [NSMutableArray array];
-    for (AVSpeechSynthesisVoice *v in [self koreanVoices]) {
+    for (AVSpeechSynthesisVoice *v in [self voicesForLang:langTag]) {
         NSInteger q = (NSInteger)v.quality;   // 1 기본, 2 고품질, 3 최고 품질
         NSString *label = q >= 3 ? [v.name stringByAppendingString:@" (최고 품질)"] : (q == 2 ? [v.name stringByAppendingString:@" (고품질)"] : v.name);
         [out addObject:@{ @"id": v.identifier ?: @"", @"name": label ?: @"", @"lang": v.language ?: @"ko-KR" }];
     }
     return out;
 }
-- (AVSpeechSynthesisVoice *)voiceFor:(NSString *)vid {
+- (AVSpeechSynthesisVoice *)voiceFor:(NSString *)vid lang:(NSString *)langTag {
+    NSString *tag = langTag.length ? langTag : @"ko-KR";
+    NSString *want = [[tag componentsSeparatedByString:@"-"] firstObject].lowercaseString;
     AVSpeechSynthesisVoice *v = vid.length ? [AVSpeechSynthesisVoice voiceWithIdentifier:vid] : nil;
-    if (!v) v = [self koreanVoices].firstObject;
-    if (!v) v = [AVSpeechSynthesisVoice voiceWithLanguage:@"ko-KR"];
+    if (v && ![v.language.lowercaseString hasPrefix:want]) v = nil;   // 다른 언어 목소리는 쓰지 않는다
+    if (!v) v = [self voicesForLang:tag].firstObject;
+    if (!v) v = [AVSpeechSynthesisVoice voiceWithLanguage:tag];
+    if (v && ![v.language.lowercaseString hasPrefix:want]) v = nil;
     return v;
 }
 - (AVSpeechSynthesizer *)newSynth {
@@ -601,7 +606,7 @@ static NSString *DSMime(NSString *ext) {
     NSArray *items = DSArr(a[@"items"]);
     NSInteger start = (NSInteger)DSNum(a[@"start"], 0);
     if (start < 0 || start >= (NSInteger)items.count) return @{ @"ok": @NO, @"reason": @"empty" };
-    AVSpeechSynthesisVoice *voice = [self voiceFor:DSStr(a[@"voice"])];
+    AVSpeechSynthesisVoice *voice = [self voiceFor:DSStr(a[@"voice"]) lang:DSStr(a[@"lang"])];
     if (!voice) return @{ @"ok": @NO, @"reason": @"no-voice" };
     [self replaceSynth];
     _ttsItems = items;
@@ -1067,7 +1072,7 @@ static NSString *DSMime(NSString *ext) {
     if ([m isEqualToString:@"state.load"]) reply(@{ @"json": _state.length ? (id)_state : (id)[NSNull null] });
     else if ([m isEqualToString:@"state.save"]) { NSString *json = DSStr(a[@"json"]); if (json) [self saveState:json]; reply(@{ @"ok": @(json != nil) }); }
 
-    else if ([m isEqualToString:@"tts.voices"]) reply(@{ @"voices": [au voices] });
+    else if ([m isEqualToString:@"tts.voices"]) reply(@{ @"voices": [au voices:DSStr(a[@"lang"])] });
     else if ([m isEqualToString:@"tts.play"]) reply([au stamp:[au ttsPlay:a]]);
     else if ([m isEqualToString:@"tts.stop"]) { [au ttsStop]; reply([au stamp:ok]); }
     else if ([m isEqualToString:@"tts.end"]) { [au ttsSetEnd:DSDict(a[@"end"])]; reply([au stamp:ok]); }

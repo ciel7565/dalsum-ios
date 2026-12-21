@@ -14,7 +14,7 @@ export const LANGS = [
   .filter((l) => l.cover > 0);
 
 let cur = 'ko', keyIdx = null, pats = null, mo = null;
-const packs = {}, cache = new Map(), subs = new Set();
+const packs = {}, scriptPacks = {}, cache = new Map(), subs = new Set();
 const HAN = /[가-힣ㄱ-ㅎ]/, NUM = /\d+(?:[.,:]\d+)*/g;
 
 export const lang = () => cur;
@@ -32,7 +32,10 @@ export function guessLang() {
   return 'ko';
 }
 
-if (typeof window !== 'undefined') window.__dsI18n = (name, arr) => { packs[name] = arr; };
+if (typeof window !== 'undefined') {
+  window.__dsI18n = (name, arr) => { packs[name] = arr; };
+  window.__dsScript = (name, map) => { scriptPacks[name] = map; };
+}
 const load = (name) => (packs[name] ? Promise.resolve() : new Promise((res) => {
   const s = document.createElement('script'); s.src = 'i18n/' + name + '.js';
   s.onload = s.onerror = () => res(); document.head.appendChild(s);
@@ -139,11 +142,31 @@ function retranslate() {
   mo.disconnect(); walk(document.body); mo.observe(document.body, OBS);
 }
 
+/** 명상 대본 문장을 지금 언어로. 번역 꾸러미에 없으면 null (한국어 문장을 다른 언어 음성으로 읽지 않기 위해서다). */
+export function scriptLine(str) {
+  if (cur === 'ko') return str;
+  const m = scriptPacks[cur];
+  return (m && m[str]) || null;
+}
+const SAMPLES = {
+  ko: '안녕하세요. 달숨입니다. 천천히 숨을 들이쉬고, 길게 내쉽니다.',
+  en: 'Hello. This is Dalsum. Breathe in slowly, and let it out long.',
+  ja: 'こんにちは。ダルスムです。ゆっくり息を吸って、長く吐き出します。',
+  'zh-Hans': '你好，这里是达尔松。慢慢吸气，再长长地呼出。',
+  es: 'Hola. Soy Dalsum. Inhala despacio y exhala largo.',
+  fr: 'Bonjour. Ici Dalsum. Inspirez lentement, puis expirez longuement.',
+  de: 'Hallo. Hier ist Dalsum. Atme langsam ein und lange aus.',
+  pt: 'Olá. Aqui é o Dalsum. Inspire devagar e expire longamente.',
+  ru: 'Здравствуйте. Это Дальсум. Медленно вдохните и долго выдохните.',
+};
+export const sampleLine = () => SAMPLES[cur] || SAMPLES.ko;
+export const hasScriptPack = () => cur === 'ko' || !!scriptPacks[cur];
+
 /** 언어를 바꾼다. 꾸러미를 못 불러오면 한국어로 남는다. 실제로 쓰게 된 언어 코드를 돌려준다. */
 export async function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) code = 'ko';
   if (code !== 'ko') {
-    await Promise.all([load('keys'), load(code), code === 'en' ? null : load('en')]);
+    await Promise.all([load('keys'), load(code), code === 'en' ? null : load('en'), load('script-' + code)]);
     if (!packs.keys || !packs[code]) code = 'ko'; else if (!keyIdx) index();
   }
   if (code === cur) return cur;

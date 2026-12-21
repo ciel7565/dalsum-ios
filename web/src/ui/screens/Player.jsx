@@ -154,7 +154,7 @@ export function PlayerOverlay() {
 
       <div class="caption" aria-live="polite">
         {g && st.settings.subtitles && <p key={ps.idx}>{ending ? '' : ps.subtitle}</p>}
-        {g && ps.silent && <span class="caption-note">한국어 음성을 찾지 못해 자막으로 진행하고 있어요</span>}
+        {g && ps.silent && <span class="caption-note">고른 언어의 음성을 찾지 못해 자막으로 진행하고 있어요. 기기 설정에서 음성을 내려받으면 목소리가 나옵니다</span>}
         {t && <p class="soft">{ending ? '종소리가 끝나면 천천히 돌아옵니다' : '숨이 드나드는 자리에 주의를 둡니다'}</p>}
         {b && <p class="soft">{ps.pat ? ps.pat.desc : ''}</p>}
       </div>

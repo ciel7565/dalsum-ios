@@ -98,7 +98,7 @@ export function SessionSheet({ id, course, lesson }) {
       <h4>배경음</h4>
       <AmbPicker value={amb} onChange={setAmb} />
       <button class="btn block" onClick={start}><Icon name="play" size={16} />시작하기</button>
-      <p class="hint">안내는 기기에 들어 있는 한국어 음성으로 읽어 드려요.</p>
+      <p class="hint">안내는 고른 언어의 음성으로 읽어 드려요. 그 언어 음성이 기기에 없으면 자막으로 진행돼요.</p>
     </Sheet>
   );
 }
