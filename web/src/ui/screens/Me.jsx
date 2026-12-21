@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
-import { Page, Row, Section, SessionRow, Empty, MonthGrid } from '../common.jsx';
+import { Page, Row, Section, Seg, SessionRow, Empty, MonthGrid } from '../common.jsx';
 import { nav } from '../ui.js';
 import { useStore, actions, stats, weekSeries } from '../../store.js';
-import { BADGES, sessionById } from '../../data/catalog.js';
+import { BADGES, sessionById, catById } from '../../data/catalog.js';
 import { dateKey, fmtDur, fmtTimeK, WEEK, SLOT_LABEL } from '../../lib/util.js';
 
 const KIND = { guided: '안내 명상', story: '이야기', timer: '자유 명상', breath: '호흡' };
@@ -118,9 +118,13 @@ export function BadgesPage() {
 
 export function FavoritesPage() {
   const st = useStore();
-  const list = st.favorites.map((id) => sessionById(id)).filter(Boolean);
+  const sort = st.settings.favSort || 'recent';
+  let list = st.favorites.map((id) => sessionById(id)).filter(Boolean);
+  if (sort === 'name') list = list.slice().sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+  else if (sort === 'cat') list = list.slice().sort((a, b) => catById(a.cat).name.localeCompare(catById(b.cat).name, 'ko') || a.title.localeCompare(b.title, 'ko'));
   return (
     <Page title="즐겨찾기">
+      {list.length > 1 && <Seg options={[{ id: 'recent', name: '최근 담은 순' }, { id: 'name', name: '이름순' }, { id: 'cat', name: '갈래순' }]} value={sort} onChange={(v) => actions.set('favSort', v)} small />}
       {list.length ? <div class="card list">{list.map((x) => <SessionRow s={x} />)}</div>
         : <Empty icon="heart" title="아직 담은 명상이 없어요" body="명상을 열고 하트를 누르면 여기에 모입니다." action="둘러보기" onAction={() => nav.tab('explore')} />}
     </Page>

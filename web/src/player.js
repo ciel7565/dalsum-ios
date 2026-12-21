@@ -4,7 +4,7 @@ import { useState, useEffect } from 'preact/hooks';
 import { engine } from './audio/engine.js';
 import { soundById } from './audio/sounds.js';
 import { P } from './platform.js';
-import { getState, actions, stats } from './store.js';
+import { getState, actions, stats, onSettings } from './store.js';
 import { lang, ttsLang, scriptLine } from './i18n.js';
 import { flatten, speakMs, LENGTHS, BREATHS, catById, SESSIONS } from './data/catalog.js';
 import { slotOf, syllables, pauseMarks, uid } from './lib/util.js';
@@ -24,13 +24,13 @@ export function usePlayer() {
   return st;
 }
 
-let token = 0, timers = [], tickId = 0, itemWall = 0, pausedWall = 0, starts = [], runT0 = 0, lastPhase = -1, idleTimer = 0;
+let token = 0, timers = [], tickId = 0, itemWall = 0, pausedWall = 0, starts = [], runT0 = 0, lastPhase = -1, idleTimer = 0, pendingVoice = false;
 let start0 = 0, endAt = null, wall0 = 0, needSpeak = false, plan = null;
 const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
 // 엔진 시계(초). 멈춤 동안에는 서 있으므로 "실제로 한 시간"과 예약 시각을 모두 이 시계로 잰다.
 const clock = () => (engine.ctx ? engine.now() : performance.now() / 1000);
 const activeSec = () => Math.max(0, ((endAt != null ? endAt : clock()) - start0) * (st.mode === 'guided' ? speed : 1));
-function baseReset() { timers.forEach(clearTimeout); timers = []; clearInterval(tickId); tickId = 0; engine.cancelFx(); P.tts.stop(); }
+function baseReset() { timers.forEach(clearTimeout); timers = []; clearInterval(tickId); tickId = 0; pendingVoice = false; engine.cancelFx(); P.tts.stop(); }
 function idleSoon() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (st.status === 'idle' && engine.active.length === 0) engine.suspend(); }, 4000); }
 function startTick() { clearInterval(tickId); tickId = setInterval(tick, 250); }
 function begin() { start0 = clock(); endAt = null; wall0 = Date.now(); needSpeak = false; plan = null; }
@@ -108,14 +108,14 @@ async function startGuided(session, opt = {}) {
   }
   const rate = s.rate * (session.pace || 1);   // pace: 이 명상만 더 천천히 읽는 배율
   const ps = s.pauseScale == null ? 1.4 : s.pauseScale;   // 문장 사이 쉼 배율(차분한 기본 1.4)
-  items = items.map((it) => Object.assign({}, it, { p: Math.round(it.p * ps) + 300 }));
+  items = items.map((it) => Object.assign({}, it, { p0: it.p, p: Math.round(it.p * ps) + 300 }));
   const cps = vlang === 'ko-KR' ? getState().ttsCal.cps : 5;
   starts = []; let acc = 0;
   for (const it of items) { starts.push(acc); acc += speakMs(it.t, cps, rate) + it.p; }
   const amb = opt.amb !== undefined ? opt.amb : (session.amb || s.defaultAmbient || '');
   const cat = catById(session.cat);
   begin();
-  set(Object.assign(idle(), { mode: 'guided', status: 'playing', kind: session.kind === 'story' ? 'story' : 'guided', sid: session.id, title: session.title, sub: cat.name, hue: cat.hue, slot: slotOf(), sleep: session.cat === 'sleep', items, rate, vlang, totalMs: acc, amb, course: opt.course || null, lengthId: len.id }));
+  set(Object.assign(idle(), { mode: 'guided', status: 'playing', kind: session.kind === 'story' ? 'story' : 'guided', sid: session.id, title: session.title, sub: cat.name, hue: cat.hue, slot: slotOf(), sleep: session.cat === 'sleep', items, rate, pace: session.pace || 1, vlang, totalMs: acc, amb, course: opt.course || null, lengthId: len.id }));
   await engine.unlock();
   if (my !== token) return;
   start0 = clock();
@@ -153,9 +153,53 @@ function calibrate(i, ms) {
 P.on('tts', (e) => {
   if (st.mode !== 'guided' || st.status !== 'playing') return;
   if (e.type === 'start') { itemWall = performance.now(); set({ idx: e.i, subtitle: st.items[e.i] ? st.items[e.i].t : '', posMs: starts[e.i] || 0 }); }
-  else if (e.type === 'done') { if (!e.est && !P.mock) calibrate(e.i, typeof e.ms === 'number' ? e.ms : performance.now() - itemWall); }
+  else if (e.type === 'done') {
+    if (!e.est && !P.mock) calibrate(e.i, typeof e.ms === 'number' ? e.ms : performance.now() - itemWall);
+    if (pendingVoice && e.i + 1 < st.items.length) { pendingVoice = false; P.tts.stop(); speakFrom(e.i + 1); }
+    else pendingVoice = false;
+  }
   else if (e.type === 'end') finishGuided(e);
 });
+
+// ── 설정 실시간 반영 (1.7.0): 재생 중에 설정을 바꿔도 바로 적용한다
+const VOICE_KEYS = ['rate', 'pitch', 'voiceVol', 'voiceId', 'pauseScale', 'voiceStyle', 'emotion'];
+function duckedVol(s) { return s.duckAmbient === false ? s.ambientVol : s.ambientVol * (s.duckLevel == null ? 0.55 : s.duckLevel); }
+function applyAmbient(s) {
+  if (st.status === 'idle' || st.status === 'done' || st.sleepEnds) return; // 취침 페이드 중에는 건드리지 않는다
+  engine.setAmbientVolume(st.mode === 'guided' ? duckedVol(s) : s.ambientVol, 0.25);
+}
+function retimeRemaining(s) {
+  // 남은 문장의 쉼·예상 시각을 새 쉼 배율·빠르기로 다시 계산한다
+  const ps = s.pauseScale == null ? 1.4 : s.pauseScale;
+  const cps = st.vlang === 'ko-KR' ? getState().ttsCal.cps : 5;
+  st.rate = s.rate * (st.pace || 1);
+  let acc = starts[st.idx] || 0;
+  for (let i = st.idx; i < st.items.length; i++) {
+    const it = st.items[i];
+    it.p = Math.round((it.p0 == null ? it.p : it.p0) * ps) + 300;
+    starts[i] = acc;
+    acc += speakMs(it.t, cps, st.rate) + it.p;
+  }
+  set({ totalMs: acc });
+}
+onSettings((changed, s) => {
+  if (changed.indexOf('toneBright') >= 0) engine.setTone(s.toneBright || 0);
+  if (changed.some((k) => ['ambientVol', 'duckAmbient', 'duckLevel'].indexOf(k) >= 0)) applyAmbient(s);
+  if (st.mode === 'guided' && (st.status === 'playing' || st.status === 'paused')) {
+    if (changed.some((k) => ['bell', 'bellVol', 'sleepKeepMin'].indexOf(k) >= 0)) {
+      plan = endPlan();
+      if (NATIVE) P.tts.setEnd(engine.nativeEnd(plan));
+    }
+    if (changed.some((k) => VOICE_KEYS.indexOf(k) >= 0)) {
+      retimeRemaining(s);
+      if (st.status === 'playing') pendingVoice = true; // 현재 문장은 그대로 두고 다음 문장부터 새 음성으로
+      else needSpeak = true; // 멈춘 상태면 이을 때 새 설정으로
+    }
+  }
+  if (changed.indexOf('keepAwake') >= 0 && st.status === 'playing' && st.mode !== 'breath') P.keepAwake(s.keepAwake && !st.sleep);
+  if (changed.indexOf('defaultAmbient') >= 0 && st.mode === 'guided' && st.status === 'playing' && !st.amb && s.defaultAmbient) player.setAmb(s.defaultAmbient);
+});
+
 // e.at(엔진 시계)·e.wall(벽시계)은 iOS의 기기 쪽이 말을 마친 때를 알려 주는 값이다. 있으면 종과 배경음 줄이기는 이미 기기 쪽이 진행 중이다.
 function finishGuided(e) {
   const my = token, p = plan || endPlan();
@@ -289,6 +333,7 @@ function setSleepTimer(min) {
 async function pause() {
   if (st.status !== 'playing') return;
   timers.forEach(clearTimeout); timers = [];
+  if (pendingVoice) { pendingVoice = false; needSpeak = true; P.tts.stop(); } // 바뀐 음성은 이을 때 현재 문장부터 적용
   if (st.mode === 'sound' && st.sleepEnds) { engine.cancelFade(); st.sleepEnds = 0; }
   pausedWall = performance.now();
   if (NATIVE) {
@@ -366,6 +411,7 @@ export const player = {
   stop() { return halt(false); },
   seek(d) {
     if (st.mode !== 'guided' || (st.status !== 'playing' && st.status !== 'paused')) return;
+    pendingVoice = false;
     const i = Math.max(0, Math.min(st.items.length - 1, st.idx + d));
     if (st.status === 'playing') { P.tts.stop(); speakFrom(i); }
     else { if (nativeSpeech()) { P.tts.stop(); needSpeak = true; } set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }
@@ -377,9 +423,8 @@ export const player = {
     if (st.mode === 'guided') { plan = endPlan(); if (NATIVE) P.tts.setEnd(engine.nativeEnd(plan)); }
   },
   setAmbVol(v) {
-    actions.set('ambientVol', v);
     const left = st.sleepEnds ? (st.sleepEnds - Date.now()) / 1000 : 0;
-    engine.setAmbientVolume(v);
+    actions.set('ambientVol', v); // 실제 볼륨은 설정 실시간 반영이 덕킹까지 계산해 적용한다
     if (left > 5 && st.mode === 'sound') setSleepTimer(Math.max(0.1, (left - 30) / 60));
   },
   // 마침 화면 닫기. 잠들기 명상 뒤 배경음이 이어지는 중이면 배경음 재생 상태로 넘긴다.

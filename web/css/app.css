@@ -399,6 +399,7 @@ html[data-theme=dark] .toast { background: #F2EDE3; color: #17151E; box-shadow: 
 .eq i:nth-child(3) { transform: scaleY(.35); }
 .mixer { margin-top: 28px; }
 .mixer h4:first-of-type { margin-top: 14px; }
+.mixer-lab { flex: none; min-width: 92px; font-size: 13px; color: var(--sub); }
 .mixer-row { display: flex; align-items: center; gap: 12px; color: var(--sub); margin-top: 6px; }
 .mixer-row .range { flex: 1; }
 
@@ -455,6 +456,8 @@ html[data-theme=dark] .toast { background: #F2EDE3; color: #17151E; box-shadow: 
 @media (max-height: 700px) { .stage-num b { font-size: 44px; } .stage-num b.word { font-size: 19px; } }
 .caption { flex: none; width: 100%; min-height: 108px; padding: 4px 30px 0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .caption p { font-family: var(--serif); font-size: 20px; line-height: 1.7; word-break: keep-all; animation: cap .9s var(--ease); }
+.caption.cap-small p { font-size: 16px; }
+.caption.cap-large p { font-size: 25px; }
 .caption p.soft { font-size: 15.5px; color: var(--sub); }
 .caption-note { font-size: 12px; color: var(--sub); margin-top: 8px; }
 .player-foot { flex: none; width: 100%; padding: 0 26px; }

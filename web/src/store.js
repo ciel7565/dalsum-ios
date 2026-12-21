@@ -11,7 +11,7 @@ const DEFAULT = () => ({
   settings: {
     theme: 'time', voiceId: '', rate: 0.82, pitch: 0.9, voiceVol: 1, ambientVol: 0.45, defaultAmbient: '', pauseScale: 1.4, duckAmbient: true, autoNext: false,
     voiceStyle: 'calm', emotion: 'none', toneBright: -0.1, bellVol: 0.45, duckLevel: 0.55,
-    bell: 'bowl', startBell: true, subtitles: true, keepAwake: true, haptics: true, breathTones: true,
+    bell: 'bowl', startBell: true, subtitles: true, subtitleSize: 'normal', favSort: 'recent', keepAwake: true, haptics: true, breathTones: true,
     lengthId: 'normal', sleepKeepMin: 20, motion: 'rich', playerScene: 'auto', breathCustom: [4, 0, 6, 0], lang: '', plusCode: '',
   },
   reminders: [
@@ -26,6 +26,13 @@ const DEFAULT = () => ({
 
 let state = DEFAULT();
 const subs = new Set();
+const settingsSubs = new Set();
+// 설정이 바뀔 때 바뀐 키 목록과 새 설정을 알려 준다(재생 중 실시간 반영용)
+export function onSettings(fn) { settingsSubs.add(fn); return () => settingsSubs.delete(fn); }
+function notifySettings(prev, next) {
+  const changed = Object.keys(next).filter((k) => prev[k] !== next[k]);
+  if (changed.length) settingsSubs.forEach((f) => { try { f(changed, next, prev); } catch (e) { console.error(e); } });
+}
 let saveTimer = 0;
 let statsCache = null;
 
@@ -47,12 +54,14 @@ function persist() {
 }
 export function flush() { clearTimeout(saveTimer); try { P.saveState(JSON.stringify(state)); } catch (e) {} }
 export function update(fn) {
+  const prevSettings = state.settings;
   const draft = Object.assign({}, state);
   fn(draft);
   state = draft;
   statsCache = null;
   persist();
   subs.forEach((f) => f());
+  if (state.settings !== prevSettings) notifySettings(prevSettings, state.settings);
 }
 export const getState = () => state;
 export async function initStore() {
@@ -172,10 +181,11 @@ export const actions = {
   importJson(text) {
     const o = JSON.parse(text);
     if (!o || o.app !== 'dalsum' || !o.state) throw new Error('달숨 백업 파일이 아니에요');
+    const prev = state.settings;
     state = merge(DEFAULT(), o.state);
     state.pending = null;
-    statsCache = null; persist(); subs.forEach((f) => f());
+    statsCache = null; persist(); subs.forEach((f) => f()); notifySettings(prev, state.settings);
     P.reminders.set(state.reminders);
   },
-  reset() { state = DEFAULT(); state.onboarded = true; statsCache = null; persist(); subs.forEach((f) => f()); P.reminders.set(state.reminders); },
+  reset() { const prev = state.settings; state = DEFAULT(); state.onboarded = true; statsCache = null; persist(); subs.forEach((f) => f()); notifySettings(prev, state.settings); P.reminders.set(state.reminders); },
 };

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
 import { Moon, MoodFace } from '../art.jsx';
-import { Sheet, AmbPicker, Range, SessionRow, useTick } from '../common.jsx';
+import { Sheet, AmbPicker, Range, Chips, SessionRow, useTick } from '../common.jsx';
+import { VOICE_STYLES, applyStyleEmotion, toneLabel } from '../../voice-style.js';
 import { nav, ui, useUi } from '../ui.js';
 import { useStore, actions } from '../../store.js';
 import { player, usePlayer } from '../../player.js';
@@ -51,8 +52,13 @@ function AmbSheet({ ps, st }) {
       <div class="mixer-row"><Icon name="wave" size={20} /><Range value={st.settings.ambientVol} min={0} max={1} step={0.05} label="배경음 크기" onInput={(v) => player.setAmbVol(v)} /></div>
       {ps.mode === 'guided' && <>
         <h4>목소리 <small>다음 문장부터 바뀌어요</small></h4>
+        <Chips options={VOICE_STYLES.map((x) => ({ id: x.id, name: x.name }))} value={st.settings.voiceStyle || 'calm'} onChange={(v) => actions.setMany(applyStyleEmotion(v, st.settings.emotion))} />
         <div class="mixer-row"><Icon name="volume" size={20} /><Range value={st.settings.voiceVol} min={0.2} max={1} step={0.05} label="목소리 크기" onInput={(v) => actions.set('voiceVol', v)} /></div>
+        <div class="mixer-row"><span class="mixer-lab">빠르기 {Math.round(st.settings.rate * 100)}%</span><Range value={st.settings.rate} min={0.6} max={1.3} step={0.05} label="말 빠르기" onInput={(v) => actions.set('rate', v)} /></div>
+        <div class="mixer-row"><span class="mixer-lab">높낮이 {Math.round(st.settings.pitch * 100)}%</span><Range value={st.settings.pitch} min={0.7} max={1.3} step={0.05} label="목소리 높낮이" onInput={(v) => actions.set('pitch', v)} /></div>
       </>}
+      <h4>음색 밝기 <small>{toneLabel(st.settings.toneBright || 0)} · 바로 바뀌어요</small></h4>
+      <div class="mixer-row"><Icon name="wave" size={20} /><Range value={st.settings.toneBright || 0} min={-1} max={1} step={0.1} label="음색 밝기" onInput={(v) => actions.set('toneBright', v)} /></div>
     </Sheet>
   );
 }
@@ -152,7 +158,7 @@ export function PlayerOverlay() {
         {b && ph && <div class="stage-num"><b class="word">{ph.i < 0 ? '준비' : PHASE_NAMES[ph.i]}</b><span>{Math.max(1, Math.ceil(ph.left))}</span></div>}
       </div>
 
-      <div class="caption" aria-live="polite">
+      <div class={'caption cap-' + (st.settings.subtitleSize || 'normal')} aria-live="polite">
         {g && st.settings.subtitles && <p key={ps.idx}>{ending ? '' : ps.subtitle}</p>}
         {g && ps.silent && <span class="caption-note">고른 언어의 음성을 찾지 못해 자막으로 진행하고 있어요. 기기 설정에서 음성을 내려받으면 목소리가 나옵니다</span>}
         {t && <p class="soft">{ending ? '종소리가 끝나면 천천히 돌아옵니다' : '숨이 드나드는 자리에 주의를 둡니다'}</p>}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'preact/hooks';
+import { useState, useEffect, useRef } from 'preact/hooks';
 import { Icon } from '../icons.jsx';
 import { Page, Row, Toggle, Seg, Range, Chips, Section } from '../common.jsx';
 import { nav } from '../ui.js';
@@ -31,11 +31,20 @@ function VoiceSection({ st }) {
     return () => { clearTimeout(t); off(); offLang(); };
   }, []);
   const s = st.settings;
+  const previewOn = useRef(false);
   const test = async () => {
     if (player.state.status !== 'idle') { nav.toast('명상이 끝난 뒤에 들어 볼 수 있어요'); return; }
-    const r = await P.tts.speak(sampleLine(), { rate: s.rate, pitch: s.pitch, volume: s.voiceVol, voice: s.voiceId, lang: ttsLang() });
+    previewOn.current = true;
+    const cur = st.settings;
+    const r = await P.tts.speak(sampleLine(), { rate: cur.rate, pitch: cur.pitch, volume: cur.voiceVol, voice: cur.voiceId, lang: ttsLang() });
     if (r && r.voiced === false) nav.toast('고른 언어의 음성을 찾지 못했어요. 아래 안내를 확인해 주세요');
   };
+  // 들어 보기를 켠 뒤에는 음성 설정을 바꿀 때마다 새 설정으로 다시 들려준다(실시간 미리듣기)
+  useEffect(() => {
+    if (!previewOn.current || player.state.status !== 'idle') return;
+    const t = setTimeout(test, 600);
+    return () => clearTimeout(t);
+  }, [s.rate, s.pitch, s.voiceVol, s.voiceId, s.voiceStyle, s.emotion]);
   return (
     <Section title="안내 음성">
       <div class="card list">
@@ -120,6 +129,7 @@ export function SettingsPage() {
           <div class="row col"><span class="row-main"><b>종소리</b><span>시작과 끝, 자유 명상에서 울려요</span></span><Chips options={bells} value={s.bell} onChange={ring} /></div>
           <Row title="안내 명상 시작 종" desc="첫 문장 전에 종을 한 번 울려요"><Toggle on={s.startBell} onChange={(v) => actions.set('startBell', v)} label="시작 종" /></Row>
           <Row title="자막" desc="읽어 주는 문장을 화면에도 보여 줘요"><Toggle on={s.subtitles} onChange={(v) => actions.set('subtitles', v)} label="자막" /></Row>
+          <div class="row col"><span class="row-main"><b>자막 크기</b><span>재생 화면 자막 글자 크기</span></span><Seg options={[{ id: 'small', name: '작게' }, { id: 'normal', name: '보통' }, { id: 'large', name: '크게' }]} value={s.subtitleSize || 'normal'} onChange={(v) => actions.set('subtitleSize', v)} small /></div>
           <Row title="화면 켜 두기" desc="명상하는 동안 화면이 꺼지지 않아요(잠들기 명상 제외)"><Toggle on={s.keepAwake} onChange={(v) => actions.set('keepAwake', v)} label="화면 켜 두기" /></Row>
           <Row title="진동" desc="호흡이 바뀔 때 짧게 알려요"><Toggle on={s.haptics} onChange={(v) => actions.set('haptics', v)} label="진동" /></Row>
           <Row title="호흡 안내음" desc="들숨엔 올라가고 날숨엔 내려가는 낮은 음"><Toggle on={s.breathTones} onChange={(v) => actions.set('breathTones', v)} label="호흡 안내음" /></Row>
