@@ -25,13 +25,13 @@ export function usePlayer() {
   return st;
 }
 
-let token = 0, timers = [], tickId = 0, itemWall = 0, pausedWall = 0, starts = [], runT0 = 0, lastPhase = -1, idleTimer = 0, pendingVoice = false;
+let token = 0, timers = [], tickId = 0, itemWall = 0, pausedWall = 0, starts = [], runT0 = 0, lastPhase = -1, idleTimer = 0, pendingVoice = false, pendingIdx = -1; // pendingIdx: 바뀐 음성으로 이어 읽을 다음 문장(쉼 대기 중)
 let start0 = 0, endAt = null, wall0 = 0, needSpeak = false, plan = null;
 const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
 // 엔진 시계(초). 멈춤 동안에는 서 있으므로 "실제로 한 시간"과 예약 시각을 모두 이 시계로 잰다.
 const clock = () => (engine.ctx ? engine.now() : performance.now() / 1000);
 const activeSec = () => Math.max(0, ((endAt != null ? endAt : clock()) - start0) * (st.mode === 'guided' ? speed : 1));
-function baseReset() { timers.forEach(clearTimeout); timers = []; clearInterval(tickId); tickId = 0; pendingVoice = false; engine.cancelFx(); P.tts.stop(); }
+function baseReset() { timers.forEach(clearTimeout); timers = []; clearInterval(tickId); tickId = 0; pendingVoice = false; pendingIdx = -1; engine.cancelFx(); P.tts.stop(); }
 function idleSoon() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (st.status === 'idle' && engine.active.length === 0) engine.suspend(); }, 4000); }
 function startTick() { clearInterval(tickId); tickId = setInterval(tick, 250); }
 function begin() { start0 = clock(); endAt = null; wall0 = Date.now(); needSpeak = false; plan = null; }
@@ -137,6 +137,7 @@ async function startGuided(session, opt = {}) {
 }
 async function speakFrom(i, lead) {
   const s = getState().settings, my = token;
+  pendingVoice = false; pendingIdx = -1; // 지금 설정으로 읽으므로, 첫 문장 전에 바뀐 설정 때문에 다음 문장을 또 끊지 않는다
   i = Math.max(0, Math.min(st.items.length - 1, i));
   needSpeak = false;
   if (!lead) { itemWall = performance.now(); set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }
@@ -156,8 +157,12 @@ P.on('tts', (e) => {
   if (e.type === 'start') { itemWall = performance.now(); set({ idx: e.i, subtitle: st.items[e.i] ? st.items[e.i].t : '', posMs: starts[e.i] || 0 }); }
   else if (e.type === 'done') {
     if (!e.est && !P.mock) calibrate(e.i, typeof e.ms === 'number' ? e.ms : performance.now() - itemWall);
-    if (pendingVoice && e.i + 1 < st.items.length) { pendingVoice = false; P.tts.stop(); speakFrom(e.i + 1); }
-    else pendingVoice = false;
+    if (pendingVoice && e.i + 1 < st.items.length) {
+      // 바뀐 음성은 다음 문장부터. 다만 문장 사이 쉼은 건너뛰지 않고 그만큼 기다렸다 읽는다.
+      pendingVoice = false; P.tts.stop();
+      const nx = e.i + 1, my = token; pendingIdx = nx;
+      later(() => { if (my === token && st.status === 'playing' && pendingIdx === nx) speakFrom(nx); }, (st.items[e.i].p || 0) / speed);
+    } else pendingVoice = false;
   }
   else if (e.type === 'end') finishGuided(e);
 });
@@ -166,8 +171,15 @@ P.on('tts', (e) => {
 const VOICE_KEYS = ['rate', 'pitch', 'voiceVol', 'voiceId', 'pauseScale', 'voiceStyle', 'emotion', 'toneSemi', 'tonePreset'];
 function duckedVol(s) { return s.duckAmbient === false ? s.ambientVol : s.ambientVol * (s.duckLevel == null ? 0.55 : s.duckLevel); }
 function applyAmbient(s) {
-  if (st.status === 'idle' || st.status === 'done' || st.sleepEnds) return; // 취침 페이드 중에는 건드리지 않는다
-  engine.setAmbientVolume(st.mode === 'guided' ? duckedVol(s) : s.ambientVol, 0.25);
+  // 취침 페이드 중에도 새 크기는 엔진에 알려 둔다(줄이는 궤적은 엔진이 지키고, 끝나면 새 크기로 돌아온다).
+  const duck = st.mode === 'guided' && (st.status === 'playing' || st.status === 'paused');
+  engine.setAmbientVolume(duck ? duckedVol(s) : s.ambientVol, 0.25);
+}
+// 쉼을 기다리며 다음 문장을 예약해 둔 채 멈추면, 이을 때 그 문장부터 새 음성으로 읽게 표시해 둔다
+function parkPending() {
+  if (pendingIdx < 0) return;
+  const i = pendingIdx; pendingIdx = -1; needSpeak = true;
+  set({ idx: i, subtitle: st.items[i] ? st.items[i].t : '', posMs: starts[i] || 0 });
 }
 function retimeRemaining(s) {
   // 남은 문장의 쉼·예상 시각을 새 쉼 배율·빠르기로 다시 계산한다
@@ -335,6 +347,7 @@ async function pause() {
   if (st.status !== 'playing') return;
   timers.forEach(clearTimeout); timers = [];
   if (pendingVoice) { pendingVoice = false; needSpeak = true; P.tts.stop(); } // 바뀐 음성은 이을 때 현재 문장부터 적용
+  parkPending();
   if (st.mode === 'sound' && st.sleepEnds) { engine.cancelFade(); st.sleepEnds = 0; }
   pausedWall = performance.now();
   if (NATIVE) {
@@ -359,6 +372,7 @@ function mirror(action) {
   if (action === 'pause' && st.status === 'playing') {
     if (st.mode === 'sound' && st.sleepEnds) { engine.cancelFade(); st.sleepEnds = 0; }
     if (!nativeSpeech()) P.tts.stop();
+    parkPending();
     pausedWall = performance.now();
     set({ status: 'paused' });
   } else if (action === 'play' && st.status === 'paused') {
@@ -412,7 +426,7 @@ export const player = {
   stop() { return halt(false); },
   seek(d) {
     if (st.mode !== 'guided' || (st.status !== 'playing' && st.status !== 'paused')) return;
-    pendingVoice = false;
+    pendingVoice = false; pendingIdx = -1;
     const i = Math.max(0, Math.min(st.items.length - 1, st.idx + d));
     if (st.status === 'playing') { P.tts.stop(); speakFrom(i); }
     else { if (nativeSpeech()) { P.tts.stop(); needSpeak = true; } set({ idx: i, subtitle: st.items[i].t, posMs: starts[i] }); }

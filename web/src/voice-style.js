@@ -34,7 +34,7 @@ export function applyStyleEmotion(styleId, emotionId) {
     pauseScale: +clamp(st.pauseScale + em.dPause, 0.6, 2.2).toFixed(2),
     ambientVol: st.ambientVol, duckLevel: st.duckLevel, bellVol: st.bellVol,
     toneBright: +clamp(st.tone + em.dTone, -1, 1).toFixed(2),
-    ...(st.voiceVol ? { voiceVol: st.voiceVol } : {}),
+    voiceVol: st.voiceVol == null ? 1 : st.voiceVol, // 속삭임(0.75)에서 다른 스타일로 바꿔도 작은 소리가 남지 않게
   };
 }
 export const toneLabel = (v) => v <= -0.6 ? '아주 어둡게' : v <= -0.25 ? '어둡게' : v < 0.25 ? '자연스럽게' : v < 0.6 ? '밝게' : '아주 밝게';

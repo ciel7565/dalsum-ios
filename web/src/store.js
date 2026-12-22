@@ -36,16 +36,45 @@ function notifySettings(prev, next) {
 let saveTimer = 0;
 let statsCache = null;
 
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const numIn = (v, a, b, d) => { const n = +v; return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : d; };
 function merge(base, inc) {
+  if (!isObj(inc)) inc = {};
   const out = Object.assign({}, base, inc);
-  out.profile = Object.assign({}, base.profile, inc.profile);
-  out.settings = Object.assign({}, base.settings, inc.settings);
+  out.profile = Object.assign({}, base.profile, isObj(inc.profile) ? inc.profile : {});
+  out.settings = Object.assign({}, base.settings, isObj(inc.settings) ? inc.settings : {});
   // 1.5.0: 옛 기본값(빠르기 0.9·높낮이 1·배경음 0.55)을 그대로 쓰던 기기만 차분한 명상 음성으로 옮긴다. 직접 바꾼 값은 건드리지 않는다.
   if (inc.settings && inc.settings.rate === 0.9 && inc.settings.pitch === 1) { out.settings.rate = 0.82; out.settings.pitch = 0.9; }
   if (inc.settings && inc.settings.ambientVol === 0.55) out.settings.ambientVol = 0.45;
-  out.ttsCal = Object.assign({}, base.ttsCal, inc.ttsCal);
+  out.ttsCal = Object.assign({}, base.ttsCal, isObj(inc.ttsCal) ? inc.ttsCal : {});
   for (const k of ['history', 'favorites', 'journal', 'moods', 'mixes', 'reminders']) if (!Array.isArray(out[k])) out[k] = base[k];
-  for (const k of ['courses', 'badges']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
+  for (const k of ['courses', 'badges']) if (!isObj(out[k])) out[k] = {};
+  // 백업 파일이 깨졌거나 손으로 고쳐진 값이어도 화면이 NaN·오류로 멈추지 않게 범위 안으로 다듬는다
+  const s = out.settings, d = base.settings;
+  s.rate = numIn(s.rate, 0.6, 1.3, d.rate); s.pitch = numIn(s.pitch, 0.7, 1.3, d.pitch);
+  s.voiceVol = numIn(s.voiceVol, 0, 1, d.voiceVol); s.ambientVol = numIn(s.ambientVol, 0, 1, d.ambientVol);
+  s.pauseScale = numIn(s.pauseScale, 0.6, 2.2, d.pauseScale); s.duckLevel = numIn(s.duckLevel, 0.2, 1, d.duckLevel);
+  s.bellVol = numIn(s.bellVol, 0.1, 1, d.bellVol); s.toneBright = numIn(s.toneBright, -1, 1, d.toneBright);
+  s.toneSemi = Math.round(numIn(s.toneSemi, -12, 12, 0)); s.sleepKeepMin = numIn(s.sleepKeepMin, 0, 120, d.sleepKeepMin);
+  s.myTones = (Array.isArray(s.myTones) ? s.myTones : []).filter(isObj).slice(0, 12).map((x, i) => ({
+    id: typeof x.id === 'string' && x.id ? x.id : 'tone-' + i, name: typeof x.name === 'string' && x.name ? x.name : '내 톤 ' + (i + 1),
+    toneSemi: Math.round(numIn(x.toneSemi, -12, 12, 0)), toneBright: numIn(x.toneBright, -1, 1, 0),
+    rate: numIn(x.rate, 0.6, 1.3, d.rate), pitch: numIn(x.pitch, 0.7, 1.3, d.pitch),
+    voiceStyle: typeof x.voiceStyle === 'string' ? x.voiceStyle : d.voiceStyle,
+    emotion: typeof x.emotion === 'string' ? x.emotion : d.emotion, pauseScale: numIn(x.pauseScale, 0.6, 2.2, d.pauseScale),
+  }));
+  s.breathCustom = [0, 1, 2, 3].map((i) => numIn(Array.isArray(s.breathCustom) ? s.breathCustom[i] : null, 0, 20, d.breathCustom[i]));
+  out.profile.name = typeof out.profile.name === 'string' ? out.profile.name : '';
+  out.profile.goalMin = numIn(out.profile.goalMin, 1, 120, base.profile.goalMin);
+  out.ttsCal.cps = numIn(out.ttsCal.cps, 2, 12, base.ttsCal.cps); out.ttsCal.n = numIn(out.ttsCal.n, 0, 40, 0);
+  out.history = out.history.filter((h) => isObj(h) && Number.isFinite(+h.at) && Number.isFinite(+h.sec));
+  out.journal = out.journal.filter(isObj); out.moods = out.moods.filter(isObj);
+  out.favorites = out.favorites.filter((x) => typeof x === 'string');
+  out.mixes = out.mixes.filter((m) => isObj(m) && isObj(m.mix));
+  out.reminders = out.reminders.filter(isObj).map((r) => Object.assign({}, r, {
+    hour: Math.round(numIn(r.hour, 0, 23, 7)), minute: Math.round(numIn(r.minute, 0, 59, 0)),
+    days: [0, 1, 2, 3, 4, 5, 6].map((i) => (Array.isArray(r.days) && r.days[i] ? 1 : 0)),
+  }));
   return out;
 }
 function persist() {
@@ -140,7 +169,7 @@ function checkBadges(d) {
 export const actions = {
   set(key, val) { update((d) => { d.settings = Object.assign({}, d.settings, { [key]: val }); }); },
   setMany(patch) { update((d) => { d.settings = Object.assign({}, d.settings, patch); }); },
-  saveMyTone() { const s = state.settings; const list = Array.isArray(s.myTones) ? s.myTones : []; const item = { id: uid(), name: '내 톤 ' + (list.length + 1), toneSemi: s.toneSemi || 0, toneBright: s.toneBright || 0, rate: s.rate, pitch: s.pitch, voiceStyle: s.voiceStyle, emotion: s.emotion, pauseScale: s.pauseScale }; update((d) => { d.settings = Object.assign({}, d.settings, { myTones: [item].concat(list).slice(0, 12) }); }); return item; },
+  saveMyTone() { const s = state.settings; const list = Array.isArray(s.myTones) ? s.myTones : []; const no = list.reduce((m, x) => { const k = /^내 톤 (\d+)$/.exec(x.name || ''); return k ? Math.max(m, +k[1]) : m; }, 0) + 1; const item = { id: uid(), name: '내 톤 ' + no, toneSemi: s.toneSemi || 0, toneBright: s.toneBright || 0, rate: s.rate, pitch: s.pitch, voiceStyle: s.voiceStyle, emotion: s.emotion, pauseScale: s.pauseScale }; update((d) => { d.settings = Object.assign({}, d.settings, { myTones: [item].concat(list).slice(0, 12) }); }); return item; },
   deleteMyTone(id) { update((d) => { d.settings = Object.assign({}, d.settings, { myTones: (d.settings.myTones || []).filter((x) => x.id !== id) }); }); },
   profile(patch) { update((d) => { d.profile = Object.assign({}, d.profile, patch); }); },
   onboarded() { update((d) => { d.onboarded = true; }); },

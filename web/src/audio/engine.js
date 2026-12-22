@@ -163,7 +163,11 @@ class Engine {
   stopAll(fade = 1.2) { this.wanted = {}; for (const id of Array.from(this.playing.keys())) this._stop(id, fade); this.emit(); }
   isPlaying(id) { return this.playing.has(id) || id in this.wanted; }
   get active() { return Object.keys(this.wanted); }
-  setAmbientVolume(v, sec = 0.2) { this.ambVol = clamp(v, 0, 1); if (this.ctx) this._ramp(this.ambBus.gain, this.ambVol, sec); }
+  setAmbientVolume(v, sec = 0.2) {
+    this.ambVol = clamp(v, 0, 1);
+    // 서서히 줄이는 중이면 궤적을 끊지 않고 값만 바꿔 둔다(끝나면 새 크기로 돌아오고, 다시 예약하면 새 크기에서 줄인다)
+    if (this.ctx && !this.fadeTimer) this._ramp(this.ambBus.gain, this.ambVol, sec);
+  }
   // 음색 밝기 -1(어둡게)~1(밝게)
   _applyTone(v) {
     if (!this.toneLP) return;
