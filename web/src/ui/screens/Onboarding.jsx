@@ -1,4 +1,5 @@
-import { useState } from 'preact/hooks';
+import { useState, useEffect } from 'preact/hooks';
+import { ui } from '../ui.js';
 import { Moon3D } from '../../fx/Moon3D.jsx';
 import { Chips } from '../common.jsx';
 import { LangButton } from '../LangPicker.jsx';
@@ -11,6 +12,7 @@ const GOALS = [5, 10, 15, 20].map((m) => ({ id: m, name: m + '분' }));
 
 export function Onboarding() {
   const [step, setStep] = useState(0);
+  useEffect(() => { ui.onbBack = step > 0 ? () => { setStep(step - 1); return true; } : null; return () => { ui.onbBack = null; }; }, [step]);
   const [name, setName] = useState('');
   const [goal, setGoal] = useState(10);
   const [heard, setHeard] = useState('');

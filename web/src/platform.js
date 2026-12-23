@@ -21,7 +21,7 @@ function emit(ev, data) { clocked(data); (listeners[ev] || []).slice().forEach((
 w.__dalsum = {
   emit,
   resolve(id, data) { const f = pending[id]; if (f) { delete pending[id]; f(clocked(data)); } },
-  back() { try { return backHandler ? !!backHandler() : false; } catch (e) { return false; } },
+  back() { try { return backHandler ? !!backHandler() : null; } catch (e) { return false; } },
 };
 function on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); return () => { listeners[ev] = listeners[ev].filter((x) => x !== fn); }; }
 

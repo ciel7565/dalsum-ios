@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { Sheet } from './common.jsx';
 import { useStore } from '../store.js';
+import { ui } from './ui.js';
 import { plusConfig, plusOn, plusStatus, redeem, removeCode } from '../plus.js';
 
 const WHY = {
@@ -14,6 +15,7 @@ const https = (u) => typeof u === 'string' && /^https:\/\//.test(u);
 
 export function PlusHost() {
   const [open, setOpen] = useState(null);
+  useEffect(() => { ui.plusClose = open ? () => setOpen(null) : null; return () => { ui.plusClose = null; }; }, [open]);
   useEffect(() => {
     const on = (e) => setOpen({ why: e.detail || '' });
     window.addEventListener('ds-plus', on);

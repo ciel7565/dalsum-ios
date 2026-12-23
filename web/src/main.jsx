@@ -53,15 +53,20 @@ function applyTheme() {
   if (key !== lastChrome) { lastChrome = key; P.chrome({ bg, dark: !!(night || scenery || t === 'dark') }); }
 }
 
-// 뒤로 가기: 확인 창 → 시트 → 재생 화면 → 쌓인 페이지 → 첫 탭 순서로 하나씩 닫는다
+// 기기 뒤로 가기: 앱을 바로 백그라운드로 보내지 않고, 화면 안에서 하나씩 뒤로 간다.
+// 확인 창 → 플러스 시트 → 시트 → 재생 화면(재생은 유지하고 접기) → 쌓인 페이지 →
+// 온보딩 단계 → 이전 탭 순서로 닫고, 더 뒤로 갈 곳이 없을 때만 false를 돌려준다.
+// false일 때만 기기 쪽이 앱을 백그라운드로 보낸다(재생 서비스는 그대로 이어진다).
 function back() {
   if (ui.confirm) { nav.closeConfirm(); return true; }
-  if (ui.sheet && !ui.sheet.out) { nav.closeSheet(); return true; }
+  if (ui.plusClose) { ui.plusClose(); return true; }
+  if (ui.sheet) { if (!ui.sheet.out) nav.closeSheet(); return true; }
   const ps = player.state;
   if (ps.mode && ps.mode !== 'sound' && !ps.minimized && ps.status !== 'idle') { if (ps.status === 'done') player.dismiss(); else player.minimize(true); return true; }
   if (nav.top()) { nav.pop(); return true; }
-  if (ui.tab !== 'home') { nav.tab('home'); return true; }
-  return false;
+  if (ui.pages.length) return true; // 페이지가 물러나는 중이면 그 움직임이 끝날 때까지 뒤로 가기를 받는다
+  if (ui.onbBack && ui.onbBack()) return true;
+  return nav.backTab();
 }
 
 function App() {

@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'preact/hooks';
 import { motion } from '../fx/motion.js';
 
-export const ui = { tab: 'home', pages: [], sheet: null, toast: null, confirm: null, guard: null };
+export const ui = { tab: 'home', tabHistory: [], pages: [], sheet: null, toast: null, confirm: null, guard: null, plusClose: null, onbBack: null };
 const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 export function useUi() {
@@ -16,7 +16,9 @@ let toastTimer = 0, seq = 1;
 const OUT_MS = 240;
 const drop = (key) => { ui.pages = ui.pages.filter((p) => p.key !== key); };
 export const nav = {
-  tab(t) { ui.tab = t; ui.pages = []; ui.sheet = null; emit(); },
+  tab(t) { if (t !== ui.tab) { ui.tabHistory.push(ui.tab); if (ui.tabHistory.length > 20) ui.tabHistory.shift(); } ui.tab = t; ui.pages = []; ui.sheet = null; emit(); },
+  // 기기 뒤로 가기에서 탭 이동을 거꾸로 밟는다. 밟을 탭이 없으면 false(첫 화면)
+  backTab() { const prev = ui.tabHistory.pop(); if (prev) { ui.tab = prev; ui.pages = []; ui.sheet = null; emit(); return true; } if (ui.tab !== 'home') { ui.tab = 'home'; ui.pages = []; ui.sheet = null; emit(); return true; } return false; },
   push(name, props) { ui.pages = ui.pages.concat({ name, props: props || {}, key: seq++ }); ui.sheet = null; emit(); },
   // guard: 저장하지 않은 글이 있을 때 뒤로 가기를 한 번 막는 함수(막았으면 true)
   // 지금 보이는 맨 위 페이지(나가는 중인 것은 세지 않는다)
